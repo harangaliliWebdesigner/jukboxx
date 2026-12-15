@@ -496,10 +496,24 @@
     loadYouTubeApi(createPlayer);
   }
 
+  // Links like index.html#recommend (from the Wall) open the Recommend panel straight away
+  function openRecommendFromHash() {
+    var target = { '#recommend': '[recommend-btn]', '#how-it-works': '[open-hiw]' }[location.hash];
+    if (!target) return;
+    setTimeout(function () {
+      var popup = document.getElementById('cv-popup');
+      if (popup) popup.style.display = 'none';
+      var btn = document.querySelector(target);
+      if (btn) btn.click();
+      history.replaceState(null, '', location.pathname + location.search);
+    }, 300);
+  }
+
   function init() {
     wireLikes();
     wireControls();
     wireRecommend();
+    openRecommendFromHash();
     DATA.load().then(start);
   }
 

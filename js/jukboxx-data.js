@@ -83,6 +83,7 @@
         if (!known[s.youtubeId]) { base.push(normalise(s)); known[s.youtubeId] = true; }
       });
       var likes = state.likes || {};
+      api.remoteLikes = likes;
       base.forEach(function (s) { s.likes = s.baseLikes + (likes[s.id] || 0); });
       api.online = true;
       return base;
@@ -135,8 +136,16 @@
     });
   }
 
+  // Likes for anything with an id (songs, wall posts)
+  function likesFor(id) {
+    if (api.online) return api.remoteLikes[id] || 0;
+    return (store(LOCAL_LIKES_KEY) || {})[id] || 0;
+  }
+
   var api = {
     online: false,
+    remoteLikes: {},
+    likesFor: likesFor,
     load: load,
     isLiked: function (id) { return !!likedMap()[id]; },
     toggleLike: toggleLike,

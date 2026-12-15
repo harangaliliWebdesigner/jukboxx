@@ -1,0 +1,19 @@
+/* Jukboxx section switcher: the same "channel · chart · wall" control on every page */
+.jb-switch { display: flex; align-items: center; gap: 4px; font-family: Poppins, system-ui, sans-serif; }
+.jb-switch a {
+  text-decoration: none; color: #fff; opacity: .7; line-height: 1;
+  padding: 8px 13px; border-radius: 999px; font-size: 15px;
+  transition: opacity .2s, background-color .2s;
+}
+.jb-switch a:hover { opacity: 1; background: #1c1f21; }
+.jb-switch a[aria-current="page"] { opacity: 1; background: #fff; color: #000; font-weight: 600; }
+.jb-switch .live-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: #ff2d55; margin-right: 6px; vertical-align: 1px;
+  animation: jb-switch-pulse 1.6s ease-in-out infinite;
+}
+@keyframes jb-switch-pulse { 50% { opacity: .35; } }
+@media (max-width: 640px) {
+  .jb-switch a { padding: 7px 9px; font-size: 13px; }
+  .jb-switch .live-dot { display: none; }
+}
