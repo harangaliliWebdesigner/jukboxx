@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/wall", "destination": "/wall/", "permanent": true }
+  ]
+}
