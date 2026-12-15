@@ -1,0 +1,613 @@
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Tue Dec 15 2026 10:08:40 GMT+0000 (Coordinated Universal Time)  -->
+<html data-wf-page="69cf546849f049393a6ddd70" data-wf-site="66792313aa0a7e22563deee6" lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Jukboxx Channel</title>
+  <meta content="Music recommendations by humans — watch the Jukboxx Channel." name="description">
+  <meta content="Jukboxx Channel" property="og:title">
+  <meta content="Music recommendations by humans — watch the Jukboxx Channel." property="og:description">
+  <meta content="Jukboxx Channel" name="twitter:title">
+  <meta content="Music recommendations by humans — watch the Jukboxx Channel." name="twitter:description">
+  <meta property="og:type" content="website">
+  <meta content="summary_large_image" name="twitter:card">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta content="Webflow" name="generator">
+  <link href="css/normalize.css" rel="stylesheet" type="text/css">
+  <link href="css/webflow.css" rel="stylesheet" type="text/css">
+  <link href="css/jukboxx.webflow.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous">
+  <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script>
+  <script type="text/javascript">WebFont.load({  google: {    families: ["Noto Sans:300,400,500,600,700","Permanent Marker:300,400,500,600,700","Poppins:300,400,500,600,700","Roboto:300,400,500,600,700","Rubik:300,400,500,600,700","Zilla Slab:300,400,500,600,700"]  }});</script>
+  <script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
+  <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon">
+  <link href="images/webclip.png" rel="apple-touch-icon"><!--  Google tag (gtag.js)  -->
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-9WKNXVHY5F"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9WKNXVHY5F');
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+.cv-popup {
+  display: flex;
+}
+  .live-dot-core {
+  display: block;
+}
+</style>
+  <script src="https://cdn.prod.website-files.com/66792313aa0a7e22563deee6%2F685146e1d8a68f749232b664%2F6908a76dbfe83ff17141e583%2Fimportucanddefinelocales-1.1.1.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/66792313aa0a7e22563deee6%2F685146e1d8a68f749232b664%2F6908a76d440040534633511c%2Fcssimporter-0.0.1.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/66792313aa0a7e22563deee6%2F689e5ba67671442434f3ca35%2F69eba4a560dec8f3aeccb4ae%2Flivepulsekeyframes-1.0.0.js" type="text/javascript"></script>
+  <script src="js/jukboxx-config.js" type="text/javascript"></script>
+</head>
+<body class="body-4">
+  <div class="styles w-embed">
+    <style>
+  #live-indicator {
+    display: flex;
+  }
+  </style>
+    <style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  /* Hide the Designer template — JS clones it at runtime */
+  .cv-bubble-template { display: none !important; }
+  /* Base state — both paths use this class */
+  .cv-bubble-clone {
+    position: absolute;
+  /*  pointer-events: none; */
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    max-width: 27rem;
+        background: linear-gradient(
+      to bottom,
+      #74e6fa 0%,
+      #5fd4ea 100%
+    );
+    color: #000;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 24px;
+    border-radius: 8px;
+    padding: 16px 22px;
+   	outline: 2.5px solid #fff; 
+  }
+/* Animate in */
+.cv-bubble-clone.in {
+  opacity: 1;
+  animation: cvBubblePopIn 0.38s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+}
+@keyframes cvBubblePopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+  65% {
+    opacity: .7;
+    transform: translateY(-2px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+  /* Animate out */
+  .cv-bubble-clone.out {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 1.2s ease, transform 0.8s ease;
+  }
+  /* Username line inside the bubble */
+  .cv-bubble-by {
+    margin-bottom: 5px;
+    font-size: 16px;
+    opacity: 0.5;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  /* Tablet */
+  @media screen and (max-width: 991px) {
+    .cv-bubble-clone {
+      max-width: 16rem;
+      font-size: 16px;
+      line-height: 22px;
+      padding: 14px 18px;
+      border-radius: 9px;
+      outline-width: 2px;
+    }
+    .cv-bubble-by {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+  }
+  /* Mobile landscape + mobile portrait */
+  @media screen and (max-width: 767px) {
+    .cv-bubble-clone {
+      max-width: min(78vw, 15rem);
+      min-width: 40vw;
+      font-size: 14px;
+      line-height: 20px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      outline-width: 2px;
+    }
+    .cv-bubble-by {
+      font-size: 12px;
+      margin-bottom: 4px;
+      letter-spacing: 0.2px;
+    }
+  }
+  /* Small phones */
+  @media screen and (max-width: 479px) {
+    .cv-bubble-clone {
+      max-width: min(74vw, 13.5rem);
+      font-size: 13px;
+      line-height: 18px;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+    .cv-bubble-by {
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+  }
+</style>
+    <!--  HEBREW RTL SETTING  -->
+    <style>
+    .cv-bubble-clone.is-hebrew {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Noto Sans Hebrew', sans-serif;
+      line-height: 1.55;
+    }
+    .cv-bubble-clone.is-hebrew .cv-bubble-by,
+    .cv-bubble-clone.is-hebrew .cv-bubble-text {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Noto Sans Hebrew', sans-serif;
+      letter-spacing: 0;
+    }
+</style>
+  </div>
+  
+  <div id="cv-player-wrap" class="c-page-wrapper">
+    <div class="nav-main _1">
+      <div class="nav_left">
+        <div id="logo-box" class="w-layout-hflex logo-flex">
+          <a href="jukboxx-chart.html" class="link-block-4 w-inline-block">
+            <div class="logo-text">jukboxx</div>
+          </a>
+          <div class="c-title-6 white-text">channel</div>
+        </div>
+        <div id="live-indicator" class="live-indicator">
+          <div class="live-dot-ring">
+            <div class="live-dot-core"></div>
+          </div>
+          <h4 class="live-label">LIVE</h4>
+        </div>
+      </div>
+      <div class="heading-container-home">
+        <div class="w-layout-hflex logo-flex smaller">
+          <div open-hiw="" class="q-mark-container">
+            <div class="q-mark">?</div>
+          </div>
+        </div>
+        <div class="w-layout-hflex logo-flex smaller">
+          <a href="jukboxx-chart.html" class="link-block-4 w-inline-block">
+            <div class="logo-text-2-copy">chart</div>
+          </a>
+        </div>
+        <div class="c-social-links">
+          <a href="https://www.instagram.com/jukboxx.co/" target="_blank" class="c-social-link-block w-inline-block">
+            <div class="c-icon-embed w-embed"><svg width="100%" height="100%" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.6 4H32.4C38.8 4 44 9.2 44 15.6V32.4C44 35.4765 42.7779 38.427 40.6024 40.6024C38.427 42.7779 35.4765 44 32.4 44H15.6C9.2 44 4 38.8 4 32.4V15.6C4 12.5235 5.22214 9.57298 7.39756 7.39756C9.57298 5.22214 12.5235 4 15.6 4ZM15.2 8C13.2904 8 11.4591 8.75857 10.1088 10.1088C8.75857 11.4591 8 13.2904 8 15.2V32.8C8 36.78 11.22 40 15.2 40H32.8C34.7096 40 36.5409 39.2414 37.8912 37.8912C39.2414 36.5409 40 34.7096 40 32.8V15.2C40 11.22 36.78 8 32.8 8H15.2ZM34.5 11C35.163 11 35.7989 11.2634 36.2678 11.7322C36.7366 12.2011 37 12.837 37 13.5C37 14.163 36.7366 14.7989 36.2678 15.2678C35.7989 15.7366 35.163 16 34.5 16C33.837 16 33.2011 15.7366 32.7322 15.2678C32.2634 14.7989 32 14.163 32 13.5C32 12.837 32.2634 12.2011 32.7322 11.7322C33.2011 11.2634 33.837 11 34.5 11ZM24 14C26.6522 14 29.1957 15.0536 31.0711 16.9289C32.9464 18.8043 34 21.3478 34 24C34 26.6522 32.9464 29.1957 31.0711 31.0711C29.1957 32.9464 26.6522 34 24 34C21.3478 34 18.8043 32.9464 16.9289 31.0711C15.0536 29.1957 14 26.6522 14 24C14 21.3478 15.0536 18.8043 16.9289 16.9289C18.8043 15.0536 21.3478 14 24 14ZM24 18C22.4087 18 20.8826 18.6321 19.7574 19.7574C18.6321 20.8826 18 22.4087 18 24C18 25.5913 18.6321 27.1174 19.7574 28.2426C20.8826 29.3679 22.4087 30 24 30C25.5913 30 27.1174 29.3679 28.2426 28.2426C29.3679 27.1174 30 25.5913 30 24C30 22.4087 29.3679 20.8826 28.2426 19.7574C27.1174 18.6321 25.5913 18 24 18Z" fill="currentColor"></path>
+              </svg></div>
+          </a>
+          <a href="https://youtube.com/playlist?list=PL-b2u86xPeILyrcCnqwxIFdccwrEVxLu3&amp;si=rn_-J3XcWOKAknim" target="_blank" class="c-social-link-block w-inline-block">
+            <div class="c-icon-embed w-embed"><svg width="100%" height="100%" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 30L30.38 24L20 18V30ZM43.12 14.34C43.38 15.28 43.56 16.54 43.68 18.14C43.82 19.74 43.88 21.12 43.88 22.32L44 24C44 28.38 43.68 31.6 43.12 33.66C42.62 35.46 41.46 36.62 39.66 37.12C38.72 37.38 37 37.56 34.36 37.68C31.76 37.82 29.38 37.88 27.18 37.88L24 38C15.62 38 10.4 37.68 8.34 37.12C6.54 36.62 5.38 35.46 4.88 33.66C4.62 32.72 4.44 31.46 4.32 29.86C4.18 28.26 4.12 26.88 4.12 25.68L4 24C4 19.62 4.32 16.4 4.88 14.34C5.38 12.54 6.54 11.38 8.34 10.88C9.28 10.62 11 10.44 13.64 10.32C16.24 10.18 18.62 10.12 20.82 10.12L24 10C32.38 10 37.6 10.32 39.66 10.88C41.46 11.38 42.62 12.54 43.12 14.34Z" fill="currentColor"></path>
+              </svg></div>
+          </a>
+          <a href="https://open.spotify.com/playlist/4JIARZHpP9lTSHAKxleGyE?si=562c3187ae4f4042" target="_blank" class="c-social-link-block w-inline-block">
+            <div data-w-id="2230daff-78e3-7779-8510-4803aa6615ec" class="c-icon-embed w-embed"><svg width="100%" height="100%" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M35.8 21.8C29.4 18 18.7 17.6 12.6 19.5C11.6 19.8 10.6 19.2 10.3 18.3C10 17.3 10.6 16.3 11.5 16C18.6 13.9 30.3 14.3 37.7 18.7C38.6 19.2 38.9 20.4 38.4 21.3C37.9 22 36.7 22.3 35.8 21.8ZM35.6 27.4C35.1 28.1 34.2 28.4 33.5 27.9C28.1 24.6 19.9 23.6 13.6 25.6C12.8 25.8 11.9 25.4 11.7 24.6C11.5 23.8 11.9 22.9 12.7 22.7C20 20.5 29 21.6 35.2 25.4C35.8 25.7 36.1 26.7 35.6 27.4ZM33.2 32.9C32.8 33.5 32.1 33.7 31.5 33.3C26.8 30.4 20.9 29.8 13.9 31.4C13.2 31.6 12.6 31.1 12.4 30.5C12.2 29.8 12.7 29.2 13.3 29C20.9 27.3 27.5 28 32.7 31.2C33.4 31.5 33.5 32.3 33.2 32.9ZM24 4C21.3736 4 18.7728 4.51732 16.3463 5.52241C13.9198 6.5275 11.715 8.00069 9.85786 9.85786C6.10714 13.6086 4 18.6957 4 24C4 29.3043 6.10714 34.3914 9.85786 38.1421C11.715 39.9993 13.9198 41.4725 16.3463 42.4776C18.7728 43.4827 21.3736 44 24 44C29.3043 44 34.3914 41.8929 38.1421 38.1421C41.8929 34.3914 44 29.3043 44 24C44 21.3736 43.4827 18.7728 42.4776 16.3463C41.4725 13.9198 39.9993 11.715 38.1421 9.85786C36.285 8.00069 34.0802 6.5275 31.6537 5.52241C29.2272 4.51732 26.6264 4 24 4Z" fill="currentColor"></path>
+              </svg></div>
+          </a>
+        </div>
+        <div class="hamburger_container"></div>
+      </div>
+    </div>
+    <div class="div-block-23">
+      <div id="surprise_me" class="c-suprise_me-container">
+        <div id="surprise_me-title" class="c-title-2 cc-surprise">Surprise me!<br></div>
+        <div class="icon-embed-small-2 w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 97 107" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
+            <path d="M16 39H24.8C32.4 39 36.6 43.8 40.8 51.4L55.2 76.6C58.6 82.6 62.6 83 68.8 83H80" stroke="currentColor" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M16 79H24.8C32.4 79 36.6 74.2 40.8 66.6L55.2 41.4C58.6 35.4 62.6 35 68.8 35H80" stroke="currentColor" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M68 23L80 35L68 47" stroke="currentColor" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M68 71L80 83L68 95" stroke="currentColor" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M28.3695 5.40137L32.2695 14.1014L40.9695 18.0014L32.2695 21.9014L28.3695 30.6014L24.4695 21.9014L15.7695 18.0014L24.4695 14.1014L28.3695 5.40137Z" fill="currentColor"></path>
+            <path d="M39.2422 22.0068L40.4138 24.6204L43.0273 25.792L40.4138 26.9636L39.2422 29.5771L38.0706 26.9636L35.457 25.792L38.0706 24.6204L39.2422 22.0068Z" fill="currentColor"></path>
+          </svg></div>
+      </div>
+      <div id="cv-player" class="cv-player"></div>
+    </div>
+    <div id="cv-bar" class="cv-bar">
+      <div id="cv-bar-inner" class="cv-bar-inner">
+        <div class="w-layout-hflex cv-bar-inner-title homepage">
+          <div id="cv-info" class="cv-info main">
+            <div id="cv-title" class="c-title-1 home">Song Title<br></div>
+            <div id="cv-artist" class="c-title-2">Song artist<br></div>
+            <div id="cv-by" class="c-title-2 cc-bluenote">posted by:</div>
+          </div>
+          <div class="w-layout-vflex flex-block-34">
+            <div class="w-layout-hflex c-like_counter-container">
+              <div class="button-love-container">
+                <div class="w-form">
+                  <form method="get" name="wf-form-like-form" data-name="like-form" id="like-form" data-wf-page-id="69cf546849f049393a6ddd70" data-wf-element-id="a847986d-49bb-55a1-2469-c26ef875c41f">
+                    <div id="real-like-submit" like-submit="true" class="button-love w-embed"><svg width="100%" height="100%" viewbox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 8C8.925 8 4 12.925 4 19C4 30 17 40 24 42.326C31 40 44 30 44 19C44 12.925 39.075 8 33 8C29.28 8 25.99 9.847 24 12.674C22.9855 11.2294 21.6379 10.0504 20.0714 9.23683C18.5048 8.42324 16.7653 7.999 15 8Z" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg></div>
+                    <div class="hidden-inputs w-embed"><input type="hidden" name="item_id" id="like-item-id">
+                      <input type="hidden" name="item_title" id="like-item-title">
+                      <input type="hidden" name="session_id" id="like-session-id">
+                      <input type="hidden" name="page_url" id="like-page-url">
+                      <input type="hidden" name="source" id="like-source" value="webflow-like-button">
+                    </div>
+                  </form>
+                  <div id="success" class="success-message-3 w-form-done">
+                    <div id="real-like-submit" like-submit="true" class="button-love is-liked w-embed"><svg width="100%" height="100%" viewbox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 8C8.925 8 4 12.925 4 19C4 30 17 40 24 42.326C31 40 44 30 44 19C44 12.925 39.075 8 33 8C29.28 8 25.99 9.847 24 12.674C22.9855 11.2294 21.6379 10.0504 20.0714 9.23683C18.5048 8.42324 16.7653 7.999 15 8Z" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg></div>
+                  </div>
+                  <div class="w-form-fail">
+                    <div>Oops! Something went wrong while submitting the form.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="w-layout-hflex c-like-container">
+                <div class="c-like_counter">likes:</div>
+                <div id="cv-likes" update-like-local="" class="likes-target">0<br></div>
+              </div>
+            </div>
+            <div recommend-btn="" class="c-link cc-hidden_recommend">
+              <div class="c-link-text">+ Recommend</div>
+            </div>
+          </div>
+        </div>
+        <div id="cv-controls" class="cv-controls">
+          <div recommend-btn="" class="c-link">
+            <div class="c-link-text">+ Recommend</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="cv-comments" class="cv-comments"></div>
+  <div id="cv-popup" class="cv-popup">
+    <div class="logocontainer"><img src="images/jukboxx_logo_carousel--11.svg" alt="" logo-carousel="1" class="ani-logo"><img src="images/jukboxx_logo_carousel--08.svg" alt="" logo-carousel="2" class="ani-logo"><img src="images/jukboxx_logo_carousel--04.svg" alt="" logo-carousel="3" class="ani-logo"><img src="images/jukboxx_logo_carousel--01.svg" alt="" logo-carousel="4" class="ani-logo"><img src="images/jukboxx_logo_carousel--06.svg" alt="" logo-carousel="5" class="ani-logo"><img src="images/jukboxx_logo_carousel--10.svg" alt="" logo-carousel="6" class="ani-logo"></div>
+    <div class="w-layout-hflex subheading-container">
+      <div class="c-text-5">Escaping the algorithm bubble,<br>together.</div>
+    </div>
+    <a id="cv-tap" href="#" class="c-link ccc w-inline-block">
+      <div class="code-embed-13 w-embed"><svg width="100%" height="100%" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M46 2V36H44V38H42V40H34V38H32V36H30V30H32V28H34V26H40V16H36V18H30V20H22V22H18V42H16V44H14V46H6V44H4V42H2V36H4V34H6V32H12V12H16V10H22V8H30V6H36V4H42V2H46Z" fill="currentColor"></path>
+        </svg></div>
+      <div class="c-link-text">Tap to Listen Together</div>
+    </a>
+    <div class="c-pink-blob w-embed"><svg width="100%" height="100%" viewbox="0 0 887 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_464_10809)">
+          <path d="M-229.001 -0.904419C-218.783 -26.8145 -225.038 -35.9116 -205.128 -60.6786C-196.724 -71.0141 -188.941 -81.7782 -179.774 -91.5421C-161.548 -112.47 -136.542 -126.358 -109.108 -130.788C-90.0095 -134.694 -62.8416 -128.454 -46.3688 -137.218C-27.27 -147.506 -27.2701 -161.985 -9.50818 -172.797C28.4028 -195.945 115.732 -183.18 158.896 -180.894C256.299 -175.893 353.703 -188.753 451.632 -186.943C507.21 -185.99 562.787 -187.419 618.126 -187.228C627.262 -186.661 636.284 -184.9 644.96 -181.989C647.083 -181.385 649.009 -180.235 650.546 -178.655C651.817 -177.295 653.341 -176.194 655.034 -175.416C669.359 -170.273 688.457 -179.322 703.975 -174.559C704.178 -174.442 704.409 -174.38 704.644 -174.38C704.878 -174.38 705.109 -174.442 705.312 -174.559C705.543 -174.698 705.807 -174.771 706.076 -174.771C706.345 -174.771 706.609 -174.698 706.84 -174.559C713.85 -172.053 721.01 -169.985 728.278 -168.367C758.55 -160.604 795.124 -164.033 825.396 -169.177C879.35 -178.608 928.959 -193.896 983.725 -198.278C1018.48 -200.993 1106.2 -181.084 1133.46 -200.374C1134.99 -201.502 1136.74 -202.293 1138.6 -202.695C1140.46 -203.097 1142.39 -203.102 1144.25 -202.708C1158.1 -199.564 1173.61 -200.946 1189.13 -197.945C1233.73 -188.276 1277.03 -200.85 1318.29 -182.894C1328.94 -177.512 1331.42 -165.653 1333.76 -153.317C1334.08 -151.745 1334.08 -150.125 1333.76 -148.554C1313.94 -44.4848 1285.72 76.9211 1299.57 177.99C1307.97 239.24 1304.35 264.341 1309.55 321.829C1309.55 322.781 1318.72 393.748 1319.77 420.563C1319.88 423.441 1318.86 426.247 1316.91 428.371C1314.96 430.495 1312.24 431.763 1309.36 431.899C1270.3 433.471 1276.56 380.793 1275.27 350.311C1273.55 309.207 1263.71 278.201 1255.79 232.763C1245.95 176.561 1221.79 103.831 1170.32 59.9176C1143.49 37.0081 1096.36 19.4331 1061.07 17.0517C1007.22 13.1461 1001.58 49.2011 994.229 95.9726C988.117 135.124 987.974 175.608 987.783 215.378C987.783 238.669 986.446 260.959 988.07 285.059C988.881 296.919 998.956 321.257 996.234 334.546C990.505 362.361 970.117 371.839 954.599 345.167C942.042 323.639 950.397 276.581 945.336 251.767C939.177 221.808 932.922 190.421 917.452 161.558C904.56 137.219 888.087 107.642 863.784 91.9718C836.378 74.3015 798.037 90.8288 781.278 84.3036C781.015 84.209 780.728 84.209 780.466 84.3036C759.744 88.4949 730.761 71.1104 710.994 66.919C679.29 60.2034 670.266 66.1094 645.915 75.9685C577.398 103.641 570.045 140.363 575.774 215.664C578.401 251.338 584.799 306.587 580.979 336.213C580.454 340.118 580.979 349.263 577.064 354.359C554.718 382.936 539.869 351.978 536.526 332.021C528.791 286.202 533.996 235.049 521.104 187.992C505.013 129.027 469.776 111.309 423.175 155.985C387.078 190.754 373.709 246.48 338.711 277.248C327.423 287.118 313.077 292.818 298.078 293.394C291.393 294.013 253.53 281.344 246.75 285.393C227.365 296.919 246.464 305.016 230.994 323.496C214.091 343.452 199.194 325.734 181.575 331.64C161.044 338.546 159.277 373.411 130.438 347.358C115.35 333.736 107.042 284.916 101.551 263.674C95.6307 240.717 95.2964 208.71 77.3436 190.802C52.8494 166.416 -6.50012 184.753 -13.0414 224.571C-13.6621 228.428 -0.0543213 230.858 -1.77319 241.384C-3.49219 251.909 -8.83984 259.387 -12.0865 268.675C-19.9171 290.965 -33.2861 308.112 -39.6842 331.45C-54.0083 383.841 -48.5175 440.091 -46.6553 493.388C-45.0319 541.017 -51.4299 588.979 -50.7137 636.274C-50.7137 649.61 -24.4053 816.502 -82.7998 765.253C-99.9888 750.155 -88.5771 705.717 -87.5745 684.951C-85.9033 649.848 -89.4366 615.27 -92.9221 580.787C-101.182 499.58 -97.3627 417.61 -111.257 337.308C-120.806 281.296 -132.122 223.57 -151.126 170.607C-159.959 145.935 -180.729 116.834 -193.62 92.6386C-205.462 70.2055 -239.553 25.8154 -229.001 -0.904419Z" fill="#FF008A"></path>
+        </g>
+        <defs>
+          <clippath id="clip0_464_10809">
+            <rect width="887" height="384" fill="white"></rect>
+          </clippath>
+        </defs>
+      </svg></div>
+    <div open-hiw="" class="how-it-works-container">
+      <h3 class="c-title-2 cc-underline">how it works?</h3>
+    </div>
+  </div>
+  <div class="c-recommend">
+    <div data-w-id="05c3dfe4-d7d6-9e72-261e-1b41b6985f6e" class="close-popup"></div>
+    <div class="c-recommend-frame">
+      <div class="c-logo-cotainer">
+        <div class="w-layout-hflex logo-flex">
+          <a href="#" class="link-block-9 w-inline-block">
+            <div class="logo-text">jukboxx</div>
+          </a>
+          <div class="c-title-6 white-text">recommend</div>
+        </div>
+      </div>
+      <div class="form-block-7 w-form">
+        <form id="wf-form-youtube-input" name="wf-form-youtube-input" data-name="youtube-input" method="get" class="recommend-form" data-wf-page-id="69cf546849f049393a6ddd70" data-wf-element-id="29bcb076-a563-da39-d7f6-277df248afbb">
+          <div class="w-layout-hflex flex-block-27">
+            <div class="w-layout-vflex flex-block-32 bigger-gap">
+              <h2 class="c-title-2">paste youtube link:</h2><input class="c-input w-input" maxlength="256" name="youtube-input" data-name="youtube-input" placeholder="" type="text" id="youtube-input" required="">
+            </div>
+            <div class="w-layout-vflex flex-block-31">
+              <div class="w-layout-vflex flex-block-35">
+                <div class="w-layout-hflex flex-block-36">
+                  <h2 class="c-title-2">your name on Instagram </h2>
+                  <div class="c-icon-embed smaller w-embed"><svg width="100%" height="100%" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M15.6 4H32.4C38.8 4 44 9.2 44 15.6V32.4C44 35.4765 42.7779 38.427 40.6024 40.6024C38.427 42.7779 35.4765 44 32.4 44H15.6C9.2 44 4 38.8 4 32.4V15.6C4 12.5235 5.22214 9.57298 7.39756 7.39756C9.57298 5.22214 12.5235 4 15.6 4ZM15.2 8C13.2904 8 11.4591 8.75857 10.1088 10.1088C8.75857 11.4591 8 13.2904 8 15.2V32.8C8 36.78 11.22 40 15.2 40H32.8C34.7096 40 36.5409 39.2414 37.8912 37.8912C39.2414 36.5409 40 34.7096 40 32.8V15.2C40 11.22 36.78 8 32.8 8H15.2ZM34.5 11C35.163 11 35.7989 11.2634 36.2678 11.7322C36.7366 12.2011 37 12.837 37 13.5C37 14.163 36.7366 14.7989 36.2678 15.2678C35.7989 15.7366 35.163 16 34.5 16C33.837 16 33.2011 15.7366 32.7322 15.2678C32.2634 14.7989 32 14.163 32 13.5C32 12.837 32.2634 12.2011 32.7322 11.7322C33.2011 11.2634 33.837 11 34.5 11ZM24 14C26.6522 14 29.1957 15.0536 31.0711 16.9289C32.9464 18.8043 34 21.3478 34 24C34 26.6522 32.9464 29.1957 31.0711 31.0711C29.1957 32.9464 26.6522 34 24 34C21.3478 34 18.8043 32.9464 16.9289 31.0711C15.0536 29.1957 14 26.6522 14 24C14 21.3478 15.0536 18.8043 16.9289 16.9289C18.8043 15.0536 21.3478 14 24 14ZM24 18C22.4087 18 20.8826 18.6321 19.7574 19.7574C18.6321 20.8826 18 22.4087 18 24C18 25.5913 18.6321 27.1174 19.7574 28.2426C20.8826 29.3679 22.4087 30 24 30C25.5913 30 27.1174 29.3679 28.2426 28.2426C29.3679 27.1174 30 25.5913 30 24C30 22.4087 29.3679 20.8826 28.2426 19.7574C27.1174 18.6321 25.5913 18 24 18Z" fill="currentColor"></path>
+                    </svg></div>
+                </div>
+                <div class="c-text-6 cc">(invent one if you want to stay incognito)</div>
+              </div><input class="c-input w-input" maxlength="256" name="nickname-input" data-name="nickname-input" placeholder="" type="text" id="nickname-input" required="">
+            </div>
+          </div>
+          <div id="youtube-preview" class="inline-div-0">
+            <h1 class="c-title-1 cc-sub-2">preview</h1>
+          </div>
+          <div class="w-layout-hflex flex-block-26">
+            <div id="prev-slide" class="arrow-back cc-margin w-embed"><svg width="100%" height="100%" viewbox="0 0 78 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="77.2" height="77.2" rx="38.6" transform="matrix(-1 0 0 1 77.2002 0)" fill="none"></rect>
+                <path d="M44.5994 20.5996L47.3994 23.5996L32.5994 38.5996L47.3994 53.5996L44.5994 56.5996L26.5994 38.5996L44.5994 20.5996Z" fill="white"></path>
+              </svg></div>
+            <div class="c-recommend-comments">
+              <div class="c-comment-wrapper">
+                <div class="w-layout-vflex c-comment-container">
+                  <h2 class="c-title-2">comment 1:</h2><textarea class="c-input bluish w-input" maxlength="5000" name="input-comment-1" data-name="input-comment-1" placeholder="" id="input-comment-1" comment="1"></textarea>
+                </div>
+              </div>
+              <div class="c-comment-wrapper">
+                <div class="w-layout-vflex c-comment-container">
+                  <h2 class="c-title-2">comment 2:</h2><textarea class="c-input bluish w-input" maxlength="5000" name="input-comment-2" data-name="input-comment-2" placeholder="" id="input-comment-2" comment="2"></textarea>
+                </div>
+              </div>
+              <div class="c-comment-wrapper">
+                <div class="w-layout-vflex c-comment-container">
+                  <h2 class="c-title-2">comment 3:</h2><textarea class="c-input bluish w-input" maxlength="5000" name="input-comment-3" data-name="input-comment-3" placeholder="" id="input-comment-3" comment="3"></textarea>
+                </div>
+              </div>
+              <div class="c-comment-wrapper">
+                <div class="w-layout-vflex c-comment-container">
+                  <h2 class="c-title-2">comment 4:</h2><textarea class="c-input bluish w-input" maxlength="5000" name="input-comment-4" data-name="input-comment-4" placeholder="" id="input-comment-4" comment="4"></textarea>
+                </div>
+              </div>
+              <div class="c-comment-wrapper">
+                <div class="w-layout-vflex c-comment-container">
+                  <h2 class="c-title-2">comment 5:</h2><textarea class="c-input bluish w-input" maxlength="5000" name="input-comment-5" data-name="input-comment-5" placeholder="" id="input-comment-5" comment="5"></textarea>
+                </div>
+              </div>
+            </div>
+            <div id="next-slide" class="arrow-fronrt cc-margin w-embed"><svg width="100%" height="100%" viewbox="0 0 79 79" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0.849609" y="0.886719" width="77.2" height="77.2" rx="38.6" fill="none"></rect>
+                <path d="M33.4494 21.4863L30.6494 24.4863L45.4494 39.4863L30.6494 54.4863L33.4494 57.4863L51.4494 39.4863L33.4494 21.4863Z" fill="white"></path>
+              </svg></div>
+          </div><input type="submit" data-wait="Please wait..." class="c-link-2 w-button" value="+ Recommend">
+        </form>
+        <div class="success-message-2 w-form-done">
+          <div class="w-layout-vflex flex-block-33">
+            <div class="c-title-1">Thanks for the recommendation!<br></div>
+            <div class="c-title-2">It wil be published shorty, stay tuned to watch it live</div>
+            <a id="kapish" href="#" class="c-link-2 w-inline-block">
+              <div class="c-link-text">Kapish!</div>
+            </a>
+          </div>
+        </div>
+        <div class="w-form-fail">
+          <div>Oops! Something went wrong while submitting the form.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="c-how_it_works">
+    <div data-w-id="d201f340-c527-0d99-7181-13cc00fe442a" class="close-popup"></div>
+    <div class="c-how_it_works-frame">
+      <div class="c-logo-cotainer">
+        <div class="w-layout-hflex logo-flex">
+          <a href="#" class="link-block-9 w-inline-block">
+            <div class="logo-text">jukboxx</div>
+          </a>
+          <div class="c-title-6 white-text">how it works</div>
+        </div>
+      </div>
+      <div class="w-layout-vflex hiw_tab_pane-flex">
+        <div class="code-embed-14 w-embed w-iframe"><iframe width="100%" height="100%" src="https://www.youtube.com/embed/J0hB4FrKOBg?controls=1&modestbranding=1&rel=0&cc_load_policy=1&cc_lang_pref=en" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="">
+          </iframe></div>
+      </div>
+    </div>
+  </div>
+  <div class="scripts">
+    <div class="global-config w-embed w-script">
+      
+    </div>
+    <div class="broadcast-player w-embed w-iframe w-script">
+      
+    </div>
+    <div class="likes-engine w-embed w-script">
+      
+    </div>
+    <div class="youtube-preview w-embed w-iframe w-script">
+      
+    </div>
+    <div class="comment-slider w-embed w-script">
+      <script>
+(function () {
+  var CONFIG = window.JB_CONFIG || {};
+  var sliderConfig = CONFIG.commentCarousel || {};
+  var PREV_BTN = sliderConfig.prevBtnId || 'prev-slide';
+  var NEXT_BTN = sliderConfig.nextBtnId || 'next-slide';
+  var SLIDE_CLASS = sliderConfig.slideClass || 'c-comment-wrapper';
+  var DURATION = sliderConfig.duration || 350;
+  var EASING = sliderConfig.easing || 'cubic-bezier(.4,0,.2,1)';
+  document.addEventListener('DOMContentLoaded', function () {
+    var slides = Array.from(document.querySelectorAll('.' + SLIDE_CLASS));
+    var prev = document.getElementById(PREV_BTN);
+    var next = document.getElementById(NEXT_BTN);
+    var current = 0;
+    var animating = false;
+    if (!slides.length || !prev || !next) return;
+    slides.forEach(function (slide, i) {
+      slide.style.position = 'absolute';
+      slide.style.top = '0';
+      slide.style.left = '0';
+      slide.style.width = '100%';
+      slide.style.opacity = i === 0 ? '1' : '0';
+      slide.style.transform = i === 0 ? 'translateX(0)' : 'translateX(100%)';
+      slide.style.transition = 'none';
+      slide.style.pointerEvents = i === 0 ? 'auto' : 'none';
+    });
+    var container = slides[0].parentElement;
+    container.style.position = 'relative';
+    container.style.overflow = 'hidden';
+    function goTo(newIndex, direction) {
+      if (animating || newIndex === current) return;
+      animating = true;
+      var outSlide = slides[current];
+      var inSlide = slides[newIndex];
+      inSlide.style.transition = 'none';
+      inSlide.style.transform = direction === 'next' ? 'translateX(100%)' : 'translateX(-100%)';
+      inSlide.style.opacity = '1';
+      inSlide.style.pointerEvents = 'none';
+      inSlide.getBoundingClientRect();
+      var t = 'transform ' + DURATION + 'ms ' + EASING + ', opacity ' + DURATION + 'ms ' + EASING;
+      outSlide.style.transition = t;
+      inSlide.style.transition = t;
+      outSlide.style.transform = direction === 'next' ? 'translateX(-100%)' : 'translateX(100%)';
+      outSlide.style.opacity = '0';
+      inSlide.style.transform = 'translateX(0)';
+      setTimeout(function () {
+        outSlide.style.pointerEvents = 'none';
+        inSlide.style.pointerEvents = 'auto';
+        current = newIndex;
+        animating = false;
+      }, DURATION);
+    }
+    next.addEventListener('click', function () {
+      goTo((current + 1) % slides.length, 'next');
+    });
+    prev.addEventListener('click', function () {
+      goTo((current - 1 + slides.length) % slides.length, 'prev');
+    });
+  });
+})();
+</script>
+    </div>
+    <div class="recommend-popup w-embed w-script">
+      <script>
+(function () {
+  var CLOSE_BTN = 'kapish';
+  var OPEN_ATTR = 'recommend-btn'; // attribute name
+  var TARGET_CLASS = 'c-recommend';
+  var DURATION = 300;
+  document.addEventListener('DOMContentLoaded', function () {
+    var closeBtn = document.getElementById(CLOSE_BTN);
+    var openBtns = document.querySelectorAll('[' + OPEN_ATTR + ']'); // ← multiple
+    var target = document.querySelector('.' + TARGET_CLASS);
+    if (!target) return;
+    function openPanel() {
+      target.style.transition = 'none';
+      target.style.opacity = '0';
+      target.style.transform = 'translateY(12px)';
+      target.style.display = 'flex';
+      target.getBoundingClientRect();
+      target.style.transition = 'opacity ' + DURATION + 'ms ease, transform ' + DURATION + 'ms ease';
+      target.style.opacity = '1';
+      target.style.transform = 'translateY(0)';
+      target.style.pointerEvents = 'auto';
+    }
+    function closePanel() {
+      target.style.transition = 'opacity ' + DURATION + 'ms ease, transform ' + DURATION + 'ms ease';
+      target.style.opacity = '0';
+      target.style.transform = 'translateY(12px)';
+      target.style.pointerEvents = 'none';
+      setTimeout(function () {
+        target.style.display = 'none';
+      }, DURATION);
+    }
+    // Attach to ALL buttons with the attribute
+    openBtns.forEach(function (btn) {
+      btn.addEventListener('click', openPanel);
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closePanel);
+  });
+})();
+</script>
+    </div>
+    <div class="send-like w-embed w-script">
+      
+    </div>
+    <div class="w-embed w-script">
+      <script>
+(function () {
+  var videos = document.querySelectorAll('[hiw_video]');
+  if (!videos.length) return;
+  videos.forEach(function (video) {
+    video.addEventListener('play', function () {
+      // mute all others
+      videos.forEach(function (v) {
+        if (v !== video) {
+          v.muted = true;
+        }
+      });
+      // unmute current
+      video.muted = false;
+    });
+    video.addEventListener('pause', function () {
+      video.muted = true;
+    });
+    video.addEventListener('ended', function () {
+      video.muted = true;
+    });
+  });
+})();
+</script>
+      <script>
+(function () {
+  var triggers = document.querySelectorAll('[open-hiw]');
+  var hiw = document.querySelector('.c-how_it_works');
+  var recommend = document.querySelector('.c-recommend');
+  if (!triggers.length || !hiw || !recommend) return;
+  triggers.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      hiw.style.display = 'flex';
+      recommend.style.display = 'none';
+    });
+  });
+})();
+</script>
+    </div>
+  </div>
+  <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=66792313aa0a7e22563deee6" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+  <script src="js/webflow.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <!--  Jukboxx logo carousel  -->
+  <script>
+// Select all logo elements
+const logos = document.querySelectorAll('[logo-carousel]');
+const totalLogos = logos.length;
+// Hide all logos except the first one
+gsap.set(logos, { autoAlpha: 0 }); // Set initial opacity to 0 for all
+gsap.set(logos[0], { autoAlpha: 1 }); // Show the first logo
+// Create a GSAP timeline
+const timeline = gsap.timeline({ repeat: -1 }); // Infinite loop
+// Define the animation loop for 2 full cycles
+for (let cycle = 0; cycle < 2; cycle++) {
+  logos.forEach((logo, index) => {
+    timeline.set(logos, { autoAlpha: 0 }, `+=0.3`); // Hide all logos
+    timeline.set(logo, { autoAlpha: 1 }); // Show the current logo
+  });
+}
+// After 2 loops, pause on logo1 for 5 seconds
+timeline.set(logos, { autoAlpha: 0 }); // Hide all logos
+timeline.set(logos[0], { autoAlpha: 1 }, `+=0`); // Show logo1
+timeline.to({}, { duration: 5 }); // Pause for 5 seconds
+</script>
+  
+  <script src="https://cdn.jsdelivr.net/gh/Flowappz/form-fields-pro-cdn@v5.0.6/src/5.0.6/form-fields-pro-cdn.js" type="text/javascript" integrity="sha384-Ex5+oxaBSVScti0tyxmunHvWnOnuz4Yoe3aHtP5gtc/QtKrD7wTGaazGyU7makuK" crossorigin="anonymous"></script>
+  <script src="https://cdn.prod.website-files.com/66792313aa0a7e22563deee6%2F685146e1d8a68f749232b664%2F6908a76d5c84ee1cf29fc63a%2Femptyfieldsremoval-1.0.0.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/66792313aa0a7e22563deee6%2F685146e1d8a68f749232b664%2F6908a76e3a0b49d28748d1da%2Fmetadatahandler-0.0.5.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/66792313aa0a7e22563deee6%2F685146e1d8a68f749232b664%2F6908a76e1c52ba7bd2958415%2Fenablevisiblebuttons-0.0.7.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/66792313aa0a7e22563deee6%2F685146e1d8a68f749232b664%2F6908a76f0406c11143773baa%2Fenableuploadstateview-0.0.3.js" type="text/javascript"></script>
+  <script src="js/songs.js" type="text/javascript"></script>
+  <script src="js/jukboxx-data.js" type="text/javascript"></script>
+  <script src="js/jukboxx-channel.js" type="text/javascript"></script>
+</body>
+</html>

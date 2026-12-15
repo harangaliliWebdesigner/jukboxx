@@ -1,0 +1,25 @@
+name = "jukboxx-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Comma-separated list of sites allowed to call the API.
+# Put your real domain here once it's live, e.g. "https://jukboxx.co,https://www.jukboxx.co"
+# "*" allows any site (fine while testing).
+ALLOWED_ORIGINS = "*"
+
+# "true"  = recommended songs go on the channel immediately
+# "false" = they wait as "pending" until you approve them (see README)
+AUTO_PUBLISH = "true"
+
+# How many songs one visitor can recommend per day
+DAILY_RECOMMEND_LIMIT = "5"
+
+# Set the admin key as a secret, not here:
+#   npx wrangler secret put ADMIN_KEY
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jukboxx"
+# Paste the database_id printed by `npx wrangler d1 create jukboxx`
+database_id = "PASTE-YOUR-DATABASE-ID-HERE"
