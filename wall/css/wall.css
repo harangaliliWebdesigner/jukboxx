@@ -58,7 +58,8 @@ button { font: inherit; color: inherit; }
 .jb-sub { font-size: 1rem; color: #fff; opacity: .85; }
 .jb-switch { display: flex; align-items: center; gap: 4px; }
 .jb-switch a {
-  text-decoration: none; color: #fff; opacity: .7;
+  display: inline-flex; align-items: center;
+  text-decoration: none; color: #fff; opacity: .7; line-height: 1;
   padding: 6px 12px; border-radius: 999px; font-size: .95rem;
   transition: opacity .2s, background-color .2s;
 }
@@ -66,7 +67,7 @@ button { font: inherit; color: inherit; }
 .jb-switch a[aria-current='page'] { opacity: 1; background: #fff; color: #000; font-weight: 600; }
 .jb-switch .live-dot {
   display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-  background: #ff2d55; margin-right: 6px; vertical-align: 1px;
+  background: #ff2d55; flex: none; margin-right: 6px;
   animation: jb-pulse 1.6s ease-in-out infinite;
 }
 @keyframes jb-pulse { 50% { opacity: .35; } }

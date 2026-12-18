@@ -1,6 +1,7 @@
 /* Jukboxx section switcher: the same "channel · chart · wall" control on every page */
 .jb-switch { display: flex; align-items: center; gap: 4px; font-family: Poppins, system-ui, sans-serif; }
 .jb-switch a {
+  display: inline-flex; align-items: center;
   text-decoration: none; color: #fff; opacity: .7; line-height: 1;
   padding: 8px 13px; border-radius: 999px; font-size: 15px;
   transition: opacity .2s, background-color .2s;
@@ -9,7 +10,7 @@
 .jb-switch a[aria-current="page"] { opacity: 1; background: #fff; color: #000; font-weight: 600; }
 .jb-switch .live-dot {
   display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-  background: #ff2d55; margin-right: 6px; vertical-align: 1px;
+  background: #ff2d55; flex: none; margin-right: 6px;
   animation: jb-switch-pulse 1.6s ease-in-out infinite;
 }
 @keyframes jb-switch-pulse { 50% { opacity: .35; } }
