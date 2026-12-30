@@ -171,6 +171,7 @@
 
   function songChanged() {
     updateInfo();
+    updateMarquee();
     stopComments();
     startComments();
     updateLikeUI();
@@ -187,6 +188,49 @@
     setText('cv-title', v.title);
     setText('cv-artist', v.artist);
     setText('cv-by', 'posted by ' + v.by);
+  }
+
+  // ---------- "COMING UP NEXT" TICKER ----------
+  var MARQUEE_SPEED = 60; // pixels per second
+
+  function marqueeItem(v) {
+    var item = document.createElement('span');
+    item.className = 'jb-marquee-item';
+    var song = document.createElement('b');
+    var name = document.createElement('bdi'); // keeps Hebrew names in place
+    name.textContent = v.artist ? v.artist + ' – ' + v.title : v.title;
+    song.appendChild(name);
+    var by = document.createElement('bdi');
+    by.textContent = v.by;
+    item.append('coming up next - ', song, ' posted by ', by);
+    return item;
+  }
+
+  function updateMarquee() {
+    var box = document.getElementById('jb-marquee');
+    var next = VIDEOS[(currentIndex + 1) % VIDEOS.length];
+    if (!box || !next) return;
+    box.hidden = false;
+    // same song and same width: leave the running animation alone
+    var key = [next.id, box.clientWidth, document.fonts ? document.fonts.status : ''].join('|');
+    if (box.getAttribute('data-key') === key) return;
+    box.setAttribute('data-key', key);
+
+    var track = document.createElement('div');
+    track.className = 'jb-marquee-track';
+    track.setAttribute('aria-hidden', 'true');
+    var item = marqueeItem(next);
+    track.appendChild(item);
+    var label = document.createElement('span');
+    label.className = 'jb-marquee-sr';
+    label.textContent = item.textContent;
+    box.replaceChildren(label, track);
+
+    // repeat the text until one half fills the screen, then double it
+    var width = item.getBoundingClientRect().width || 1;
+    var copies = Math.max(1, Math.ceil(box.clientWidth / width));
+    for (var i = 1; i < copies * 2; i++) track.appendChild(item.cloneNode(true));
+    track.style.setProperty('--jb-marquee-time', (copies * width / MARQUEE_SPEED) + 's');
   }
 
   // ---------- LIKES ----------
@@ -492,6 +536,9 @@
     };
 
     updateInfo();
+    updateMarquee();
+    window.addEventListener('resize', updateMarquee);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateMarquee);
     updateLikeUI();
     loadYouTubeApi(createPlayer);
   }
