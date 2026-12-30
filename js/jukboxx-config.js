@@ -14,13 +14,6 @@ window.JB_CONFIG = {
   logoCarouselTotal: 6,
   logoCarouselSpeed: 0.08,
   logoCarouselStartDelay: 0.5,
-  commentCarousel: {
-    prevBtnId: 'prev-slide',
-    nextBtnId: 'next-slide',
-    slideClass: 'c-comment-wrapper',
-    duration: 350,
-    easing: 'cubic-bezier(.4,0,.2,1)'
-  },
   youtubePreview: {
     inputId: 'youtube-input',
     previewId: 'youtube-preview'

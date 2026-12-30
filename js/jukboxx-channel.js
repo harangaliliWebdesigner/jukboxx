@@ -9,6 +9,7 @@
   var currentIndex = 0;
   var player = null;
   var isMuted = true;
+  var hushed = false; // quiet while a visitor dictates a comment
   var commentTimer = null;
   var commentIdx = 0;
   var startOffset = 0;
@@ -105,7 +106,7 @@
   function tryStartPlayback(attemptsLeft) {
     if (!player || !attemptsLeft) return;
     try {
-      if (isMuted) player.mute(); else player.unMute();
+      if (isMuted || hushed) player.mute(); else player.unMute();
       player.playVideo();
     } catch (err) {}
     setTimeout(function () {
@@ -162,7 +163,7 @@
     var v = VIDEOS[currentIndex];
     if (player && player.loadVideoById) {
       player.loadVideoById({ videoId: v.youtubeId, startSeconds: v.startTime || 0 });
-      setTimeout(function () { tryStartPlayback(3); if (!isMuted) player.unMute(); }, 400);
+      setTimeout(function () { tryStartPlayback(3); if (!isMuted && !hushed) player.unMute(); }, 400);
     }
     songChanged();
   }
@@ -285,6 +286,8 @@
     var pos = randomPositionOutsideCenter();
     bubble.style.left = pos.left + '%';
     bubble.style.top = pos.top + '%';
+    // a different patch of the bubble texture each time
+    bubble.style.setProperty('--jb-shift', -Math.round(Math.random() * 260) + 'px ' + -Math.round(Math.random() * 220) + 'px');
     layer.appendChild(bubble);
     requestAnimationFrame(function () { requestAnimationFrame(function () { bubble.classList.add('in'); }); });
     setTimeout(function () {
@@ -357,6 +360,7 @@
     if (!box || preview.id === id) return;
     preview.id = id;
     preview.duration = 0;
+    box.classList.add('is-on');
     box.innerHTML = '<div id="jb-preview-player" style="width:100%;height:100%"></div>';
     loadYouTubeApi(function () {
       preview.player = new YT.Player('jb-preview-player', {
@@ -374,7 +378,7 @@
           onStateChange: function (e) {
             // while previewing, hush the channel
             if (e.data === YT.PlayerState.PLAYING && player && player.mute) player.mute();
-            if ((e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) && player && !isMuted) player.unMute();
+            if ((e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) && player && !isMuted && !hushed) player.unMute();
             var d = e.target.getDuration ? e.target.getDuration() : 0;
             if (d > 0) preview.duration = Math.round(d);
           }
@@ -383,13 +387,48 @@
     });
   }
 
+  function hidePreview() {
+    var box = document.getElementById((CONFIG.youtubePreview || {}).previewId || 'youtube-preview');
+    if (!box || !preview.id) return;
+    preview.id = null;
+    preview.duration = 0;
+    if (preview.player && preview.player.destroy) preview.player.destroy();
+    preview.player = null;
+    box.classList.remove('is-on');
+    box.innerHTML = '';
+    if (player && player.unMute && !isMuted && !hushed) player.unMute();
+  }
+
   function wireRecommend() {
     var input = document.getElementById('youtube-input');
     if (input) {
       input.addEventListener('input', function () {
         var id = youTubeId(input.value);
-        if (id) showPreview(id);
+        if (id) showPreview(id); else hidePreview();
+        fieldError('youtube-input', '');
       });
+    }
+
+    var nickInput = document.getElementById('nickname-input');
+    if (nickInput) nickInput.addEventListener('input', function () { fieldError('nickname-input', ''); });
+
+    // Dictation: silence the channel and the preview so the microphone hears only the visitor
+    document.addEventListener('jb:hush', function (e) {
+      hushed = !!e.detail;
+      if (hushed && preview.player && preview.player.pauseVideo) preview.player.pauseVideo();
+      if (!player || !player.mute) return;
+      if (hushed) player.mute(); else if (!isMuted) player.unMute();
+    });
+    document.addEventListener('jb:recommend-close', function () {
+      if (preview.player && preview.player.pauseVideo) preview.player.pauseVideo();
+    });
+
+    function fieldError(id, text) {
+      var field = document.getElementById(id), note = document.getElementById(id + '-error');
+      if (note) note.textContent = text;
+      if (!field) return;
+      if (text) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+      else field.removeAttribute('aria-invalid');
     }
 
     var form = document.getElementById('wf-form-youtube-input');
@@ -418,15 +457,12 @@
 
       var url = (document.getElementById('youtube-input') || {}).value || '';
       var nickname = (document.getElementById('nickname-input') || {}).value || '';
-      var comments = [];
-      for (var i = 1; i <= 5; i++) {
-        var c = document.getElementById('input-comment-' + i);
-        if (c && c.value.trim()) comments.push(c.value.trim());
-      }
-      if (!youTubeId(url)) { showFail('Please paste a valid YouTube link.'); return; }
-      if (!nickname.trim()) { showFail('Please add your name.'); return; }
+      var comment = ((document.getElementById('input-comment') || {}).value || '').trim();
+      var comments = comment ? [comment] : []; // the API takes a list
+      if (!youTubeId(url)) { fieldError('youtube-input', 'Please paste a valid YouTube link.'); return; }
+      if (!nickname.trim()) { fieldError('nickname-input', 'Please add your name.'); return; }
       var newId = youTubeId(url);
-      if (VIDEOS.some(function (v) { return v.youtubeId === newId; })) { showFail('This song is already on the channel.'); return; }
+      if (VIDEOS.some(function (v) { return v.youtubeId === newId; })) { fieldError('youtube-input', 'This song is already on the channel.'); return; }
 
       if (submit) { submit.disabled = true; submit.value = submit.getAttribute('data-wait') || 'Please wait...'; }
 
@@ -441,8 +477,7 @@
           }
           if (res.status === 'live') justAdded = res.song;
           form.reset();
-          preview.id = null;
-          if (preview.player && preview.player.stopVideo) preview.player.stopVideo();
+          hidePreview();
         })
         .catch(function (err) {
           var msg = (err && err.body && err.body.message) || (err && err.message) || 'Something went wrong.';
@@ -461,7 +496,7 @@
       fail.style.display = 'block';
     }
 
-    // "Kapish!" closes the panel (existing script). Then play the new song for its sender.
+    // "Kapish!" closes the panel (js/jukboxx-recommend.js). Then play the new song for its sender.
     var kapish = document.getElementById('kapish');
     if (kapish) kapish.addEventListener('click', function (e) {
       e.preventDefault();

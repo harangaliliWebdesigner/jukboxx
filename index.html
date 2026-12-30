@@ -43,6 +43,7 @@
   <script src="https://cdn.prod.website-files.com/66792313aa0a7e22563deee6%2F689e5ba67671442434f3ca35%2F69eba4a560dec8f3aeccb4ae%2Flivepulsekeyframes-1.0.0.js" type="text/javascript"></script>
   <script src="js/jukboxx-config.js" type="text/javascript"></script>
   <link href="css/jb-switch.css" rel="stylesheet" type="text/css">
+  <link href="css/jb-recommend.css" rel="stylesheet" type="text/css">
 </head>
 <body class="body-4">
   <div class="styles w-embed">
@@ -63,11 +64,7 @@
     transform: scale(0.95);
     transition: opacity 0.4s ease-out, transform 0.4s ease-out;
     max-width: 27rem;
-        background: linear-gradient(
-      to bottom,
-      #74e6fa 0%,
-      #5fd4ea 100%
-    );
+    background: var(--jb-bubbles) var(--jb-shift, 0 0), var(--jb-blue);
     color: #000;
     font-family: 'Noto Sans', sans-serif;
     font-size: 17px;
@@ -311,84 +308,54 @@
   </div>
   <div class="c-recommend">
     <div data-w-id="05c3dfe4-d7d6-9e72-261e-1b41b6985f6e" class="close-popup"></div>
-    <div class="c-recommend-frame">
-      <div class="c-logo-cotainer">
+    <div class="c-recommend-frame rf" role="dialog" aria-modal="true" aria-labelledby="rf-title">
+      <div class="rf-head">
         <div class="w-layout-hflex logo-flex">
-          <a href="#" class="link-block-9 w-inline-block">
-            <div class="logo-text">jukboxx</div>
-          </a>
-          <div class="c-title-6 white-text">recommend</div>
+          <div class="logo-text">jukboxx</div>
+          <div id="rf-title" class="c-title-6 white-text">recommend</div>
         </div>
+        <button type="button" class="rf-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
       </div>
       <div class="form-block-7 w-form">
-        <form id="wf-form-youtube-input" name="wf-form-youtube-input" data-name="youtube-input" method="get" class="recommend-form" data-wf-page-id="69cf546849f049393a6ddd70" data-wf-element-id="29bcb076-a563-da39-d7f6-277df248afbb">
-          <div class="w-layout-hflex flex-block-27">
-            <div class="w-layout-vflex flex-block-32 bigger-gap">
-              <h2 class="c-title-2">paste youtube link:</h2><input class="c-input w-input" maxlength="256" name="youtube-input" data-name="youtube-input" placeholder="" type="text" id="youtube-input" required="">
+        <form id="wf-form-youtube-input" name="wf-form-youtube-input" data-name="youtube-input" method="get" class="recommend-form" novalidate data-wf-page-id="69cf546849f049393a6ddd70" data-wf-element-id="29bcb076-a563-da39-d7f6-277df248afbb">
+          <div class="rf-fields">
+            <div>
+              <label for="youtube-input">YouTube link</label>
+              <input class="c-input rf-line w-input" maxlength="256" name="youtube-input" data-name="youtube-input" placeholder="Paste the song's link" type="url" id="youtube-input" dir="ltr" autocomplete="off" required aria-describedby="youtube-input-error">
+              <div id="youtube-input-error" class="rf-error" role="alert"></div>
+              <div id="youtube-preview" class="inline-div-0"></div>
             </div>
-            <div class="w-layout-vflex flex-block-31">
-              <div class="w-layout-vflex flex-block-35">
-                <div class="w-layout-hflex flex-block-36">
-                  <h2 class="c-title-2">your name on Instagram </h2>
-                  <div class="c-icon-embed smaller w-embed"><svg width="100%" height="100%" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M15.6 4H32.4C38.8 4 44 9.2 44 15.6V32.4C44 35.4765 42.7779 38.427 40.6024 40.6024C38.427 42.7779 35.4765 44 32.4 44H15.6C9.2 44 4 38.8 4 32.4V15.6C4 12.5235 5.22214 9.57298 7.39756 7.39756C9.57298 5.22214 12.5235 4 15.6 4ZM15.2 8C13.2904 8 11.4591 8.75857 10.1088 10.1088C8.75857 11.4591 8 13.2904 8 15.2V32.8C8 36.78 11.22 40 15.2 40H32.8C34.7096 40 36.5409 39.2414 37.8912 37.8912C39.2414 36.5409 40 34.7096 40 32.8V15.2C40 11.22 36.78 8 32.8 8H15.2ZM34.5 11C35.163 11 35.7989 11.2634 36.2678 11.7322C36.7366 12.2011 37 12.837 37 13.5C37 14.163 36.7366 14.7989 36.2678 15.2678C35.7989 15.7366 35.163 16 34.5 16C33.837 16 33.2011 15.7366 32.7322 15.2678C32.2634 14.7989 32 14.163 32 13.5C32 12.837 32.2634 12.2011 32.7322 11.7322C33.2011 11.2634 33.837 11 34.5 11ZM24 14C26.6522 14 29.1957 15.0536 31.0711 16.9289C32.9464 18.8043 34 21.3478 34 24C34 26.6522 32.9464 29.1957 31.0711 31.0711C29.1957 32.9464 26.6522 34 24 34C21.3478 34 18.8043 32.9464 16.9289 31.0711C15.0536 29.1957 14 26.6522 14 24C14 21.3478 15.0536 18.8043 16.9289 16.9289C18.8043 15.0536 21.3478 14 24 14ZM24 18C22.4087 18 20.8826 18.6321 19.7574 19.7574C18.6321 20.8826 18 22.4087 18 24C18 25.5913 18.6321 27.1174 19.7574 28.2426C20.8826 29.3679 22.4087 30 24 30C25.5913 30 27.1174 29.3679 28.2426 28.2426C29.3679 27.1174 30 25.5913 30 24C30 22.4087 29.3679 20.8826 28.2426 19.7574C27.1174 18.6321 25.5913 18 24 18Z" fill="currentColor"></path>
-                    </svg></div>
+            <div>
+              <label for="input-comment">Your comment</label>
+              <div class="rf-bubble">
+                <div id="rf-by" class="rf-bubble-by" dir="auto" aria-hidden="true">@you</div>
+                <textarea class="c-input rf-comment w-input" maxlength="400" name="input-comment" data-name="input-comment" placeholder="Why this song?" id="input-comment" dir="auto"></textarea>
+                <div class="rf-tools">
+                  <button type="button" id="rf-mic" class="rf-mic" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"></rect><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"></path></svg><span class="rf-wave" aria-hidden="true"><i></i><i></i><i></i></span><span id="rf-mic-label">Dictate</span></button>
+                  <div id="rf-lang" class="rf-lang" role="group" aria-label="Dictation language" hidden><button type="button" data-lang="he-IL" lang="he" aria-label="עברית">עב</button><button type="button" data-lang="en-US" aria-label="English">EN</button></div>
+                  <div id="rf-count" class="rf-count">0/400</div>
                 </div>
-                <div class="c-text-6 cc">(invent one if you want to stay incognito)</div>
-              </div><input class="c-input w-input" maxlength="256" name="nickname-input" data-name="nickname-input" placeholder="" type="text" id="nickname-input" required="">
+              </div>
+              <div id="rf-voice-note" class="rf-hint rf-voice-note" role="status"></div>
+            </div>
+            <div>
+              <label for="nickname-input">Your Instagram name <span class="rf-hint">(or invent one)</span></label>
+              <input class="c-input rf-line w-input" maxlength="40" name="nickname-input" data-name="nickname-input" placeholder="@name" type="text" id="nickname-input" autocapitalize="none" autocomplete="off" spellcheck="false" required aria-describedby="nickname-input-error">
+              <div id="nickname-input-error" class="rf-error" role="alert"></div>
             </div>
           </div>
-          <div id="youtube-preview" class="inline-div-0">
-            <h1 class="c-title-1 cc-sub-2">preview</h1>
-          </div>
-          <div class="w-layout-hflex flex-block-26">
-            <div id="prev-slide" class="arrow-back cc-margin w-embed"><svg width="100%" height="100%" viewbox="0 0 78 78" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="77.2" height="77.2" rx="38.6" transform="matrix(-1 0 0 1 77.2002 0)" fill="none"></rect>
-                <path d="M44.5994 20.5996L47.3994 23.5996L32.5994 38.5996L47.3994 53.5996L44.5994 56.5996L26.5994 38.5996L44.5994 20.5996Z" fill="white"></path>
-              </svg></div>
-            <div class="c-recommend-comments">
-              <div class="c-comment-wrapper">
-                <div class="w-layout-vflex c-comment-container">
-                  <h2 class="c-title-2">comment 1:</h2><textarea class="c-input bluish w-input" maxlength="5000" name="input-comment-1" data-name="input-comment-1" placeholder="" id="input-comment-1" comment="1"></textarea>
-                </div>
-              </div>
-              <div class="c-comment-wrapper">
-                <div class="w-layout-vflex c-comment-container">
-                  <h2 class="c-title-2">comment 2:</h2><textarea class="c-input bluish w-input" maxlength="5000" name="input-comment-2" data-name="input-comment-2" placeholder="" id="input-comment-2" comment="2"></textarea>
-                </div>
-              </div>
-              <div class="c-comment-wrapper">
-                <div class="w-layout-vflex c-comment-container">
-                  <h2 class="c-title-2">comment 3:</h2><textarea class="c-input bluish w-input" maxlength="5000" name="input-comment-3" data-name="input-comment-3" placeholder="" id="input-comment-3" comment="3"></textarea>
-                </div>
-              </div>
-              <div class="c-comment-wrapper">
-                <div class="w-layout-vflex c-comment-container">
-                  <h2 class="c-title-2">comment 4:</h2><textarea class="c-input bluish w-input" maxlength="5000" name="input-comment-4" data-name="input-comment-4" placeholder="" id="input-comment-4" comment="4"></textarea>
-                </div>
-              </div>
-              <div class="c-comment-wrapper">
-                <div class="w-layout-vflex c-comment-container">
-                  <h2 class="c-title-2">comment 5:</h2><textarea class="c-input bluish w-input" maxlength="5000" name="input-comment-5" data-name="input-comment-5" placeholder="" id="input-comment-5" comment="5"></textarea>
-                </div>
-              </div>
-            </div>
-            <div id="next-slide" class="arrow-fronrt cc-margin w-embed"><svg width="100%" height="100%" viewbox="0 0 79 79" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="0.849609" y="0.886719" width="77.2" height="77.2" rx="38.6" fill="none"></rect>
-                <path d="M33.4494 21.4863L30.6494 24.4863L45.4494 39.4863L30.6494 54.4863L33.4494 57.4863L51.4494 39.4863L33.4494 21.4863Z" fill="white"></path>
-              </svg></div>
-          </div><input type="submit" data-wait="Please wait..." class="c-link-2 w-button" value="+ Recommend">
+          <div class="rf-foot"><input type="submit" data-wait="Please wait..." class="rf-send" value="+ Recommend"></div>
         </form>
         <div class="success-message-2 w-form-done">
           <div class="w-layout-vflex flex-block-33">
             <div class="c-title-1">Thanks for the recommendation!<br></div>
-            <div class="c-title-2">It wil be published shorty, stay tuned to watch it live</div>
+            <div class="c-title-2">It will be published shortly, stay tuned to watch it live</div>
             <a id="kapish" href="#" class="c-link-2 w-inline-block">
               <div class="c-link-text">Kapish!</div>
             </a>
           </div>
         </div>
-        <div class="w-form-fail">
+        <div class="w-form-fail" role="alert">
           <div>Oops! Something went wrong while submitting the form.</div>
         </div>
       </div>
@@ -423,110 +390,6 @@
     </div>
     <div class="youtube-preview w-embed w-iframe w-script">
       
-    </div>
-    <div class="comment-slider w-embed w-script">
-      <script>
-(function () {
-  var CONFIG = window.JB_CONFIG || {};
-  var sliderConfig = CONFIG.commentCarousel || {};
-  var PREV_BTN = sliderConfig.prevBtnId || 'prev-slide';
-  var NEXT_BTN = sliderConfig.nextBtnId || 'next-slide';
-  var SLIDE_CLASS = sliderConfig.slideClass || 'c-comment-wrapper';
-  var DURATION = sliderConfig.duration || 350;
-  var EASING = sliderConfig.easing || 'cubic-bezier(.4,0,.2,1)';
-  document.addEventListener('DOMContentLoaded', function () {
-    var slides = Array.from(document.querySelectorAll('.' + SLIDE_CLASS));
-    var prev = document.getElementById(PREV_BTN);
-    var next = document.getElementById(NEXT_BTN);
-    var current = 0;
-    var animating = false;
-    if (!slides.length || !prev || !next) return;
-    slides.forEach(function (slide, i) {
-      slide.style.position = 'absolute';
-      slide.style.top = '0';
-      slide.style.left = '0';
-      slide.style.width = '100%';
-      slide.style.opacity = i === 0 ? '1' : '0';
-      slide.style.transform = i === 0 ? 'translateX(0)' : 'translateX(100%)';
-      slide.style.transition = 'none';
-      slide.style.pointerEvents = i === 0 ? 'auto' : 'none';
-    });
-    var container = slides[0].parentElement;
-    container.style.position = 'relative';
-    container.style.overflow = 'hidden';
-    function goTo(newIndex, direction) {
-      if (animating || newIndex === current) return;
-      animating = true;
-      var outSlide = slides[current];
-      var inSlide = slides[newIndex];
-      inSlide.style.transition = 'none';
-      inSlide.style.transform = direction === 'next' ? 'translateX(100%)' : 'translateX(-100%)';
-      inSlide.style.opacity = '1';
-      inSlide.style.pointerEvents = 'none';
-      inSlide.getBoundingClientRect();
-      var t = 'transform ' + DURATION + 'ms ' + EASING + ', opacity ' + DURATION + 'ms ' + EASING;
-      outSlide.style.transition = t;
-      inSlide.style.transition = t;
-      outSlide.style.transform = direction === 'next' ? 'translateX(-100%)' : 'translateX(100%)';
-      outSlide.style.opacity = '0';
-      inSlide.style.transform = 'translateX(0)';
-      setTimeout(function () {
-        outSlide.style.pointerEvents = 'none';
-        inSlide.style.pointerEvents = 'auto';
-        current = newIndex;
-        animating = false;
-      }, DURATION);
-    }
-    next.addEventListener('click', function () {
-      goTo((current + 1) % slides.length, 'next');
-    });
-    prev.addEventListener('click', function () {
-      goTo((current - 1 + slides.length) % slides.length, 'prev');
-    });
-  });
-})();
-</script>
-    </div>
-    <div class="recommend-popup w-embed w-script">
-      <script>
-(function () {
-  var CLOSE_BTN = 'kapish';
-  var OPEN_ATTR = 'recommend-btn'; // attribute name
-  var TARGET_CLASS = 'c-recommend';
-  var DURATION = 300;
-  document.addEventListener('DOMContentLoaded', function () {
-    var closeBtn = document.getElementById(CLOSE_BTN);
-    var openBtns = document.querySelectorAll('[' + OPEN_ATTR + ']'); // ← multiple
-    var target = document.querySelector('.' + TARGET_CLASS);
-    if (!target) return;
-    function openPanel() {
-      target.style.transition = 'none';
-      target.style.opacity = '0';
-      target.style.transform = 'translateY(12px)';
-      target.style.display = 'flex';
-      target.getBoundingClientRect();
-      target.style.transition = 'opacity ' + DURATION + 'ms ease, transform ' + DURATION + 'ms ease';
-      target.style.opacity = '1';
-      target.style.transform = 'translateY(0)';
-      target.style.pointerEvents = 'auto';
-    }
-    function closePanel() {
-      target.style.transition = 'opacity ' + DURATION + 'ms ease, transform ' + DURATION + 'ms ease';
-      target.style.opacity = '0';
-      target.style.transform = 'translateY(12px)';
-      target.style.pointerEvents = 'none';
-      setTimeout(function () {
-        target.style.display = 'none';
-      }, DURATION);
-    }
-    // Attach to ALL buttons with the attribute
-    openBtns.forEach(function (btn) {
-      btn.addEventListener('click', openPanel);
-    });
-    if (closeBtn) closeBtn.addEventListener('click', closePanel);
-  });
-})();
-</script>
     </div>
     <div class="send-like w-embed w-script">
       
@@ -606,5 +469,6 @@ timeline.to({}, { duration: 5 }); // Pause for 5 seconds
   <script src="js/songs.js" type="text/javascript"></script>
   <script src="js/jukboxx-data.js" type="text/javascript"></script>
   <script src="js/jukboxx-channel.js" type="text/javascript"></script>
+  <script src="js/jukboxx-recommend.js" type="text/javascript"></script>
 </body>
 </html>
