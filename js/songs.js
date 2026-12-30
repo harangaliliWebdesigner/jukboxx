@@ -9,7 +9,7 @@ window.JB_SONGS = [
     "by": "@tomerhalperin",
     "start": 0,
     "end": 180,
-    "likes": 3,
+    "likes": 33,
     "videoUrl": "https://www.youtube.com/watch?v=KtOToiIDNRA",
     "spotify": "https://open.spotify.com/track/3O30ywyRk6EKT68sBvVqOP",
     "comments": [
@@ -27,7 +27,7 @@ window.JB_SONGS = [
     "by": "@tomerhalperin",
     "start": 0,
     "end": 121,
-    "likes": 5,
+    "likes": 35,
     "videoUrl": "https://www.youtube.com/watch?v=H7GgRmu_my4",
     "spotify": "https://open.spotify.com/track/0EhjxP458BPWJd5McM5dVY",
     "comments": [
@@ -45,7 +45,7 @@ window.JB_SONGS = [
     "by": "@yaronppp",
     "start": 0,
     "end": 119,
-    "likes": 4,
+    "likes": 34,
     "videoUrl": "https://www.youtube.com/watch?v=_Nv11dYMsXQ",
     "spotify": "https://open.spotify.com/track/6JgHKt0WwdwlXIht6M0mqa",
     "comments": [
@@ -63,7 +63,7 @@ window.JB_SONGS = [
     "by": "@harangalili",
     "start": 0,
     "end": 284,
-    "likes": 3,
+    "likes": 33,
     "videoUrl": "https://www.youtube.com/watch?v=MG_npaLydKg",
     "spotify": "https://open.spotify.com/track/50BLjPGDh9DjVp4qwwyG6d",
     "comments": [
@@ -81,7 +81,7 @@ window.JB_SONGS = [
     "by": "@benelishatzuga",
     "start": 0,
     "end": 200,
-    "likes": 2,
+    "likes": 32,
     "videoUrl": "https://www.youtube.com/watch?v=mQusfSWFt6M",
     "spotify": "https://open.spotify.com/track/3sPkMFWk9zi5LAA0T1qvpc",
     "comments": [
@@ -99,7 +99,7 @@ window.JB_SONGS = [
     "by": "@nadir_gil_harlap",
     "start": 0,
     "end": 247,
-    "likes": 3,
+    "likes": 32,
     "videoUrl": "https://www.youtube.com/watch?v=BALyx58_K-Y",
     "spotify": "https://open.spotify.com/track/0Pa8sgK7rrFAOLoU10eC13",
     "comments": [
@@ -117,7 +117,7 @@ window.JB_SONGS = [
     "by": "@tomerhalperin",
     "start": 0,
     "end": 130,
-    "likes": 1,
+    "likes": 26,
     "videoUrl": "https://www.youtube.com/watch?v=SiyaZIGMXzw",
     "spotify": "https://open.spotify.com/track/4oy15zUDqIRU2gnQES9F49",
     "comments": [
@@ -135,7 +135,7 @@ window.JB_SONGS = [
     "by": "@morrisbroude",
     "start": 20,
     "end": 250,
-    "likes": 2,
+    "likes": 30,
     "videoUrl": "https://www.youtube.com/watch?v=u9Q6qdR0Fvg",
     "spotify": "https://open.spotify.com/track/60WujjVzXLbbx4D6pSVg56",
     "comments": [
@@ -153,7 +153,7 @@ window.JB_SONGS = [
     "by": "@mayabroude",
     "start": 0,
     "end": 182,
-    "likes": 1,
+    "likes": 25,
     "videoUrl": "https://www.youtube.com/watch?v=8cm_9BO1Qm8",
     "spotify": "https://open.spotify.com/track/5HZDmlOkrOH3CkVPgvfQ9V",
     "comments": [
@@ -171,7 +171,7 @@ window.JB_SONGS = [
     "by": "@benelishatsuga",
     "start": 0,
     "end": 224,
-    "likes": 1,
+    "likes": 28,
     "videoUrl": "https://www.youtube.com/watch?v=vL3raxfj1oo",
     "spotify": "https://open.spotify.com/track/4y8l4tbDb79P86VSiyMk8a",
     "comments": [
@@ -189,7 +189,7 @@ window.JB_SONGS = [
     "by": "@matankashi",
     "start": 0,
     "end": 270,
-    "likes": 2,
+    "likes": 31,
     "videoUrl": "https://www.youtube.com/watch?v=asucnxxX83w",
     "spotify": "https://open.spotify.com/track/5th3rj1nW25bm5iSLiK3i9",
     "comments": [
@@ -207,7 +207,7 @@ window.JB_SONGS = [
     "by": "@harangalili",
     "start": 0,
     "end": 240,
-    "likes": 1,
+    "likes": 27,
     "videoUrl": "https://www.youtube.com/watch?v=5rSh_S9J6ag",
     "spotify": "https://open.spotify.com/track/7FYXJZnhE5y5aFp8mZttlQ",
     "comments": [
@@ -225,7 +225,7 @@ window.JB_SONGS = [
     "by": "@matankashi",
     "start": 0,
     "end": 337,
-    "likes": 1,
+    "likes": 29,
     "videoUrl": "https://www.youtube.com/watch?v=9bnOeflTnIs",
     "spotify": "https://open.spotify.com/track/2KIFAhLqzAvBjtbKfYzQZY",
     "comments": [
@@ -243,7 +243,7 @@ window.JB_SONGS = [
     "by": "@benelishatsuga",
     "start": 0,
     "end": 210,
-    "likes": 0,
+    "likes": 20,
     "videoUrl": "https://www.youtube.com/watch?v=e4-QuGWvpzQ",
     "spotify": "https://open.spotify.com/track/7aWlsT8KF8ylOJHH6TeJvK",
     "comments": [
@@ -261,7 +261,7 @@ window.JB_SONGS = [
     "by": "@yaronppp",
     "start": 0,
     "end": 230,
-    "likes": 2,
+    "likes": 29,
     "videoUrl": "https://www.youtube.com/watch?v=o-nr1nNC3ds",
     "spotify": "https://open.spotify.com/track/7w7qzJd1j5FQVexn9TuxJw",
     "comments": [
@@ -279,7 +279,7 @@ window.JB_SONGS = [
     "by": "@tomerhalperin",
     "start": 3,
     "end": 316,
-    "likes": 0,
+    "likes": 15,
     "videoUrl": "https://www.youtube.com/watch?v=SdkJOGgDdKw",
     "spotify": "https://open.spotify.com/track/0VS0dcXNs3C1IdavOKG8d1",
     "comments": [
@@ -297,7 +297,7 @@ window.JB_SONGS = [
     "by": "@asi_zikri",
     "start": 0,
     "end": 270,
-    "likes": 0,
+    "likes": 21,
     "videoUrl": "https://www.youtube.com/watch?v=dUAAI0vRVrI",
     "spotify": "https://open.spotify.com/track/576pTdmAcKdmtLu3MKfpdz",
     "comments": [
@@ -315,7 +315,7 @@ window.JB_SONGS = [
     "by": "@jukboxx",
     "start": 0,
     "end": 0,
-    "likes": 0,
+    "likes": 16,
     "spotify": "",
     "source": "Pitchfork — 100 Best Songs of 2026 (#98)",
     "comments": [
@@ -333,7 +333,7 @@ window.JB_SONGS = [
     "by": "@jukboxx",
     "start": 0,
     "end": 0,
-    "likes": 0,
+    "likes": 22,
     "spotify": "",
     "source": "Pitchfork — 100 Best Songs of 2026 (#95)",
     "comments": [
@@ -351,7 +351,7 @@ window.JB_SONGS = [
     "by": "@jukboxx",
     "start": 0,
     "end": 0,
-    "likes": 0,
+    "likes": 24,
     "spotify": "",
     "source": "Pitchfork — 100 Best Songs of 2026 (#96)",
     "comments": [
@@ -369,7 +369,7 @@ window.JB_SONGS = [
     "by": "@jukboxx",
     "start": 0,
     "end": 0,
-    "likes": 0,
+    "likes": 21,
     "spotify": "",
     "source": "Pitchfork — 100 Best Songs of 2026 (#93)",
     "comments": [
@@ -386,7 +386,7 @@ window.JB_SONGS = [
     "by": "@jukboxx",
     "start": 0,
     "end": 0,
-    "likes": 0,
+    "likes": 22,
     "spotify": "",
     "source": "BBC Radio 6 Music — Artists of the Year 2026",
     "comments": [
@@ -403,7 +403,7 @@ window.JB_SONGS = [
     "by": "@jukboxx",
     "start": 0,
     "end": 0,
-    "likes": 0,
+    "likes": 20,
     "spotify": "",
     "source": "BBC Radio 6 Music — Artists of the Year 2026",
     "comments": [
@@ -420,7 +420,7 @@ window.JB_SONGS = [
     "by": "@jukboxx",
     "start": 0,
     "end": 390,
-    "likes": 0,
+    "likes": 19,
     "spotify": "",
     "source": "BBC Radio 6 Music — Artists of the Year 2026",
     "comments": [
@@ -438,7 +438,7 @@ window.JB_SONGS = [
     "by": "@jukboxx",
     "start": 0,
     "end": 140,
-    "likes": 0,
+    "likes": 23,
     "spotify": "",
     "source": "The Needle Drop — Weekly Track Roundup 1/12/26",
     "comments": [
@@ -456,7 +456,7 @@ window.JB_SONGS = [
     "by": "@jukboxx",
     "start": 0,
     "end": 0,
-    "likes": 0,
+    "likes": 17,
     "spotify": "",
     "source": "The Needle Drop — Sleeper Hit Support Group (Dec 14, 2026)",
     "comments": [
@@ -474,7 +474,7 @@ window.JB_SONGS = [
     "by": "@jukboxx",
     "start": 0,
     "end": 0,
-    "likes": 0,
+    "likes": 18,
     "spotify": "",
     "source": "The Needle Drop — Entropy album review (Dec 14, 2026)",
     "comments": [

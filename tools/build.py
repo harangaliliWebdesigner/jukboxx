@@ -49,6 +49,14 @@ for s in json.load(open(new_path, encoding='utf-8')):
     s.setdefault('videoUrl', 'https://www.youtube.com/watch?v=' + s['youtubeId'])
     songs.append(s)
 
+# Starting likes were set by hand in songs.js (15-35 per song), so a rebuild keeps them.
+old_js = site / 'js' / 'songs.js'
+if old_js.exists():
+    old = old_js.read_text(encoding='utf-8').split('window.JB_SONGS = ', 1)[1].rstrip().rstrip(';')
+    kept = {x['id']: x['likes'] for x in json.loads(old)}
+    for s in songs:
+        s['likes'] = kept.get(s['id'], s.get('likes', 0))
+
 js = ('// Jukboxx song catalogue.\n'
       '// Edit freely: add a song by copying a block. "end" = second the song stops (0 = play to the end).\n'
       '// Songs sent through the Recommend form are added automatically by the API, not here.\n'
