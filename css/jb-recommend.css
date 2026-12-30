@@ -47,10 +47,16 @@
 .rf .c-input.rf-line::placeholder { color: #6b7276; }
 .rf .c-input.rf-line[aria-invalid="true"] { border-color: var(--jb-pink); }
 
-/* ---------- song preview: appears once there is a link ---------- */
+/* ---------- stage: the logo, replaced by the song preview once there is a link ---------- */
+.rf-stage {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  height: 150px; border-radius: 10px; background: #15181a;
+}
+.rf-empty { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 62%; max-width: 280px; text-align: center; }
+.rf-empty img { display: block; width: 100%; max-height: 90px; object-fit: contain; }
 .rf .inline-div-0 {
-  display: none; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 168px;
-  margin-top: 12px; overflow: hidden; border: 0; border-radius: 10px; background: #15181a;
+  position: absolute; inset: 0; display: none; width: 100%; height: 100%;
+  border: 0; border-radius: 0; background: #15181a;
 }
 .rf .inline-div-0.is-on { display: block; }
 .rf .inline-div-0 iframe { display: block; }
@@ -128,6 +134,18 @@
   .rf-fields { padding: 4px 16px 16px; }
   .rf-foot { padding: 12px 16px 14px; }
   .rf .logo-text { font-size: 2.1rem; }
-  .rf .inline-div-0 { max-height: 150px; }
+}
+/* short phones: keep the room for the fields until there is a song to show */
+@media (max-width: 767px) and (max-height: 700px) { .rf-stage:not(:has(.is-on)) { display: none; } }
+
+/* fields on the left, stage on the right */
+@media (min-width: 768px) {
+  .c-recommend-frame.rf { max-width: 940px; }
+  .rf-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 24px; padding-bottom: 24px; }
+  .rf-fields > * { grid-column: 1; }
+  .rf-fields > .rf-stage { grid-column: 2; grid-row: 1 / 4; height: auto; min-height: 260px; }
+  .rf-empty img { max-height: none; }
+  .rf-foot { display: flex; justify-content: flex-end; }
+  .rf .rf-send { width: auto; min-width: 220px; }
 }
 @media (prefers-reduced-motion: reduce) { .rf-wave i { animation: none; transform: scaleY(.7); } }
