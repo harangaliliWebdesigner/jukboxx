@@ -26,7 +26,7 @@ Then open http://localhost:8000. Opening `index.html` directly as a file usually
 | `js/songs.js` | The song catalogue. Edit it to add or remove songs. |
 | `js/jukboxx-data.js`, `js/jukboxx-channel.js`, `js/jukboxx-chart.js` | Channel, likes, recommendations and chart logic |
 | `js/jukboxx-recommend.js`, `css/jb-recommend.css` | The Recommend panel: layout, voice dictation, and the bubble texture of the blue messages |
-| `js/jukboxx-drip.js` | The looping drip of the pink on the opening screen |
+| `js/jukboxx-drip.js` | The pink on the opening screen: the smear runs down and stops, round drops keep falling |
 | `worker/` | Cloudflare Worker + D1 backend for shared likes and recommendations. See `worker/README.md`. |
 | `wall/js/wall-data.js` | The Wall's posts, writers and genres. Edit it to add or remove posts. |
 | `tools/build-wall.py` | Rebuilds `wall/js/wall-data.js` from the old site's CMS CSVs (Blog Posts, Authors, Genres) |
