@@ -1,3 +1,5 @@
+> **Not used.** The site's backend is now in [`supabase/`](../supabase/README.md). This Cloudflare version was never deployed.
+
 # Jukboxx API: likes and recommendations
 
 A small Cloudflare Worker with a D1 database (both free tier). It does three things:

@@ -47,6 +47,11 @@
 .rf .c-input.rf-line::placeholder { color: #6b7276; }
 .rf .c-input.rf-line[aria-invalid="true"] { border-color: var(--jb-pink); }
 
+/* ---------- Instagram consent ---------- */
+.rf .rf-consent { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; margin: 8px 0 0; padding: 10px 0; font-size: 14px; font-weight: 400; cursor: pointer; }
+.rf-consent input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: #74e6fa; cursor: pointer; }
+.rf-consent input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
 /* ---------- stage: the logo, replaced by the song preview once there is a link ---------- */
 .rf-stage {
   position: relative; display: grid; place-items: center; overflow: hidden;

@@ -1,0 +1,21 @@
+# Jukboxx API: likes and recommendations
+
+One Supabase Edge Function (`functions/jukboxx-api`) and two tables (`migrations/`), in the Supabase project **Jukboxx Backend**.
+
+- **Likes** (`jb_likes`): one per visitor per song.
+- **Recommendations** (`jb_recommendations`): checked with YouTube, one per video, 5 a day per visitor. Visitor addresses are never stored, only a keyed hash.
+
+## Approving
+
+A new recommendation is saved with `status = pending` and is not shown anywhere.
+
+- **With Instagram consent:** the Instagram routine makes two Buffer drafts, a post and a story, and stores their ids (`buffer_post_id`, `buffer_story_id`). Haranga approves by publishing or scheduling the drafts in Buffer. A daily check then reads the post: published → `live` (on the channel), deleted → `hidden` (and never made again), still a draft or scheduled → no change, error or unclear → stays `pending` and Haranga is told.
+- **Without consent:** `instagram_status` is `none`, and the database refuses anything else. Haranga is asked whether to put it on the site only.
+
+`instagram_status` goes `new` → `drafting` → `drafted` → `published` or `skipped`, so nothing is made twice. `instagram_note` and `handled_at` record what happened and when.
+
+## Security
+
+- The tables have row level security on and no policies, so the public key in `js/jukboxx-config.js` can't read or write them. Only the function can.
+- There is no public admin address. Changing a status needs a Supabase login.
+- The `service_role` key stays inside Supabase. It never goes in this repo, which is public.

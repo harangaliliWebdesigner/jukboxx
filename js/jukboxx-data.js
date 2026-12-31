@@ -4,6 +4,8 @@
 (function () {
   var CONFIG = window.JB_CONFIG || {};
   var API = (CONFIG.apiUrl || '').replace(/\/+$/, '');
+  var API_HEADERS = { 'Content-Type': 'application/json' };
+  if (CONFIG.apiKey) API_HEADERS.Authorization = 'Bearer ' + CONFIG.apiKey;
   var LIKED_KEY = 'jb-liked-v2';
   var LOCAL_LIKES_KEY = 'jb-local-likes';
   var VOTER_KEY = 'jb-voter';
@@ -76,7 +78,7 @@
   function load() {
     var base = (window.JB_SONGS || []).map(normalise);
     if (!API) return Promise.resolve(applyLocalLikes(base));
-    return fetchJSON(API + '/api/state', { cache: 'no-store' }, 3500).then(function (state) {
+    return fetchJSON(API + '/api/state', { cache: 'no-store', headers: API_HEADERS }, 3500).then(function (state) {
       var known = {};
       base.forEach(function (s) { known[s.youtubeId] = true; });
       (state.songs || []).forEach(function (s) {
@@ -113,7 +115,7 @@
     }
     return fetchJSON(API + '/api/like', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: API_HEADERS,
       body: JSON.stringify({ itemId: song.id, voter: voterId(), action: on ? 'like' : 'unlike' })
     }, 6000).then(function (res) {
       song.likes = song.baseLikes + (res.likes || 0);
@@ -128,10 +130,10 @@
     if (!API) return Promise.reject(new Error('Recommendations are not switched on yet.'));
     return fetchJSON(API + '/api/recommend', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: API_HEADERS,
       body: JSON.stringify(payload)
     }, 12000).then(function (res) {
-      res.song = normalise(res.song);
+      if (res.song) res.song = normalise(res.song);
       return res;
     });
   }
