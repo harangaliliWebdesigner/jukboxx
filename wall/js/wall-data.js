@@ -221,7 +221,7 @@ window.JB_WALL = {
       "theme": "",
       "spotify": "https://open.spotify.com/embed/playlist/4vK2TN6Pum5obvUPGtcmLi?utm_source=generator",
       "youtube": "",
-      "body": "<p>I heard a show in a radio that talked about Nigerian highlife music which apparently is a very common music to hear it in the in public places in Nigeria, and I find it very nice to put on family occasions then with friends because it’s it gives it also for work because it gives a minimalistic vibe that is also energizing.</p><figure><iframe src=\"https://www.youtube-nocookie.com/embed/1XK0cSOBS2I\" title=\"\" loading=\"lazy\" allow=\"autoplay; encrypted-media; picture-in-picture\" allowfullscreen></iframe></figure><p>‍<br></p>",
+      "body": "<p>I heard a show in a radio that talked about Nigerian highlife music which apparently is a very common music to hear it in the in public places in Nigeria, and I find it very nice to put on family occasions then with friends because it’s it gives it also for work because it gives a minimalistic vibe that is also energizing.</p><figure><iframe src=\"https://www.youtube-nocookie.com/embed/z5nd1SjB7rA\" title=\"\" loading=\"lazy\" allow=\"autoplay; encrypted-media; picture-in-picture\" allowfullscreen></iframe></figure><p>‍<br></p>",
       "rtl": false,
       "date": "2024-11-05",
       "type": "article"
