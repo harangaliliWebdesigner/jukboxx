@@ -505,18 +505,19 @@
       var comments = comment ? [comment] : []; // the API takes a list
       if (!youTubeId(url)) { fieldError('youtube-input', 'Please paste a valid YouTube link.'); return; }
       if (!nickname.trim()) { fieldError('nickname-input', 'Please add your name.'); return; }
+      var consent = !!(document.getElementById('instagram-consent') || {}).checked;
       var newId = youTubeId(url);
       if (VIDEOS.some(function (v) { return v.youtubeId === newId; })) { fieldError('youtube-input', 'This song is already on the channel.'); return; }
 
       if (submit) { submit.disabled = true; submit.value = submit.getAttribute('data-wait') || 'Please wait...'; }
 
-      DATA.recommend({ url: url, nickname: nickname, comments: comments, duration: preview.duration })
+      DATA.recommend({ url: url, nickname: nickname, comments: comments, duration: preview.duration, instagramConsent: consent })
         .then(function (res) {
           form.style.display = 'none';
           if (done) {
             message(done, res.status === 'live'
               ? 'Your song is on the channel now! Hit "Kapish!" to watch it.'
-              : 'Thanks! It will be published shortly, stay tuned to watch it live.');
+              : 'Thanks! It will go live once it\'s approved, stay tuned.');
             done.style.display = 'block';
           }
           if (res.status === 'live') justAdded = res.song;
