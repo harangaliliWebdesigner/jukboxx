@@ -31,7 +31,7 @@ create table public.jb_recommendations (
   constraint jb_instagram_needs_consent check (instagram_consent or instagram_status = 'none')
 );
 
--- One recommendation per video, unless the earlier one was hidden
+-- Two people can't recommend the same video at the same moment (the function also refuses hidden ones)
 create unique index jb_recommendations_video on public.jb_recommendations (youtube_id) where status <> 'hidden';
 create index jb_recommendations_ip on public.jb_recommendations (ip_hash, created_at);
 create index jb_recommendations_queue on public.jb_recommendations (instagram_status, created_at);

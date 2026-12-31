@@ -93,7 +93,8 @@ async function recommend(request) {
     .eq('ip_hash', ipHash).gt('created_at', since));
   if ((recent.count || 0) >= DAILY_RECOMMEND_LIMIT) throw fail(429, 'rate_limited', 'You reached today\'s recommendation limit');
 
-  const dupe = ok(await db.from('jb_recommendations').select('id').eq('youtube_id', youtubeId).neq('status', 'hidden').limit(1));
+  // Hidden ones count too: a song Haranga rejected must not come back
+  const dupe = ok(await db.from('jb_recommendations').select('id').eq('youtube_id', youtubeId).limit(1));
   if (dupe.data.length) throw alreadyHere();
 
   // Check the video exists and is embeddable, and get its title

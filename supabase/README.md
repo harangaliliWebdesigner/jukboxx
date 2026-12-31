@@ -7,19 +7,15 @@ One Supabase Edge Function (`functions/jukboxx-api`) and two tables (`migrations
 
 ## Approving
 
-A new recommendation is saved with `status = pending` and is not shown anywhere. In Supabase: Table Editor → `jb_recommendations` → change `status`:
+A new recommendation is saved with `status = pending` and is not shown anywhere.
 
-- `live`: on the channel
-- `hidden`: rejected or taken down (the same video can then be recommended again)
+- **With Instagram consent:** the Instagram routine makes two Buffer drafts, a post and a story, and stores their ids (`buffer_post_id`, `buffer_story_id`). Haranga approves by publishing or scheduling the drafts in Buffer. A daily check then reads the post: published → `live` (on the channel), deleted → `hidden` (and never made again), still a draft or scheduled → no change, error or unclear → stays `pending` and Haranga is told.
+- **Without consent:** `instagram_status` is `none`, and the database refuses anything else. Haranga is asked whether to put it on the site only.
 
-## Instagram
-
-`instagram_consent` is what the visitor ticked. Without it, `instagram_status` can only be `none`; the database refuses anything else.
-
-`new` → `drafting` → `drafted` (post and story drafts in Buffer, waiting for approval) → `published`, or `skipped`. The Instagram routine takes the oldest `new` one, so nothing is posted twice. `buffer_post_id`, `buffer_story_id` and `handled_at` record what was made and when.
+`instagram_status` goes `new` → `drafting` → `drafted` → `published` or `skipped`, so nothing is made twice. `instagram_note` and `handled_at` record what happened and when.
 
 ## Security
 
 - The tables have row level security on and no policies, so the public key in `js/jukboxx-config.js` can't read or write them. Only the function can.
-- There is no public admin address. Approving needs a Supabase login.
+- There is no public admin address. Changing a status needs a Supabase login.
 - The `service_role` key stays inside Supabase. It never goes in this repo, which is public.
