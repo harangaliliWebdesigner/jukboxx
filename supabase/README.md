@@ -23,3 +23,9 @@ A new recommendation is saved with `status = pending` and is not shown anywhere.
 ## Pop-up comments
 
 `comments` holds the bubbles shown on the channel, and `original_comments` keeps the person's own text when it was split into several bubbles. A bubble that starts with `@jukboxx: ` is a fact Jukboxx added, and the channel signs it with @jukboxx instead of the person's name.
+
+## Instagram direct messages
+
+`functions/instagram-dms` runs every hour (`pg_cron`) and looks for new direct messages that hold a YouTube link. Each one becomes a `pending` recommendation with `source = dm` and no consent, so Haranga is asked before anything is made from it. Messages without a YouTube link are never stored or logged. The first check only marks the starting point: older messages are not read.
+
+It needs one secret in Supabase, `INSTAGRAM_TOKEN`, made in the Meta app dashboard. The function keeps its own refreshed copy in `jb_instagram`, which only the function can read, and `last_error` there says what went wrong. To stop it, delete the secret and the token copy, or run `select cron.unschedule('instagram-dms')`.
