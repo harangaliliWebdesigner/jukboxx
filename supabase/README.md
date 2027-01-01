@@ -19,3 +19,7 @@ A new recommendation is saved with `status = pending` and is not shown anywhere.
 - The tables have row level security on and no policies, so the public key in `js/jukboxx-config.js` can't read or write them. Only the function can.
 - There is no public admin address. Changing a status needs a Supabase login.
 - The `service_role` key stays inside Supabase. It never goes in this repo, which is public.
+
+## Pop-up comments
+
+`comments` holds the bubbles shown on the channel, and `original_comments` keeps the person's own text when it was split into several bubbles. A bubble that starts with `@jukboxx: ` is a fact Jukboxx added, and the channel signs it with @jukboxx instead of the person's name.

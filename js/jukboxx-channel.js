@@ -299,6 +299,10 @@
     var layer = document.getElementById('cv-comments');
     if (!layer) return;
     var text = video.comments[commentIdx % video.comments.length];
+    var by = video.by;
+    // "@jukboxx: ..." is a fact Jukboxx added, so it is signed by Jukboxx and not by the person
+    var ours = /^@jukboxx:\s*/.exec(text);
+    if (ours) { by = '@jukboxx'; text = text.slice(ours[0].length); }
     var hebrew = containsHebrew(text);
 
     var bubble;
@@ -308,19 +312,19 @@
       bubble.classList.remove('cv-bubble-template');
       bubble.classList.add('cv-bubble-clone');
       var byEl = bubble.querySelector('.cv-bubble-by');
-      if (byEl) byEl.textContent = video.by;
+      if (byEl) byEl.textContent = by;
       var textEl = bubble.querySelector('.cv-bubble-text');
       if (textEl) textEl.textContent = text;
     } else {
       bubble = document.createElement('div');
       bubble.className = 'cv-bubble-clone';
-      var by = document.createElement('div');
-      by.className = 'cv-bubble-by';
-      by.textContent = video.by;
+      var byLine = document.createElement('div');
+      byLine.className = 'cv-bubble-by';
+      byLine.textContent = by;
       var body = document.createElement('div');
       body.className = 'cv-bubble-text';
       body.textContent = text;
-      bubble.appendChild(by);
+      bubble.appendChild(byLine);
       bubble.appendChild(body);
     }
     if (hebrew) {
