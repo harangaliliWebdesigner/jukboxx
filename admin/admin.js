@@ -93,6 +93,7 @@
       s.status = r.status;
       s.instagram = r.instagram_status;
       s.consent = r.instagram_consent;
+      s.from = r.source;
       s.added = r.created_at;
       list.push(s);
     });
@@ -225,7 +226,8 @@
 
   function renderWaiting(list) {
     fill($('waiting-list'), list.map(function (s) {
-      var instagram = s.instagram === 'drafted' ? 'Instagram draft ready in Buffer'
+      var instagram = s.from === 'dm' ? 'Sent in a direct message. Ask the sender before you put it up.'
+        : s.instagram === 'drafted' ? 'Instagram draft ready in Buffer'
         : s.consent ? 'Agreed to an Instagram post' : 'Channel only, no Instagram';
       var actions = [
         el('button', { className: 'btn main', onclick: function (e) {
@@ -301,6 +303,7 @@
     }
     comments.forEach(add);
     return el('div', {}, el('label', {}, 'Messages'), box,
+      el('p', { className: 'note' }, 'A message that starts with "@jukboxx: " is shown as written by Jukboxx.'),
       el('button', { className: 'btn', type: 'button', onclick: function () { add(''); box.lastChild.firstChild.focus(); } }, 'Add a message'));
   }
 

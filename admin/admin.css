@@ -104,6 +104,7 @@ dialog h2 { margin-bottom: 4px; }
 dialog iframe { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 14px; border: 0; border-radius: 10px; background: #000; }
 dialog .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
 dialog .message { display: flex; gap: 8px; margin-bottom: 8px; }
+dialog .note { margin: 4px 0 10px; }
 dialog .foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 dialog .error { margin-top: 12px; }
 #toast {
