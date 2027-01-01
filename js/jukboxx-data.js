@@ -74,11 +74,26 @@
     });
   }
 
+  // Changes made in the dashboard (/admin) to the songs in js/songs.js
+  function applyEdits(list, edits) {
+    var byId = {};
+    edits.forEach(function (e) { byId[e.id] = e; });
+    return list.filter(function (s) { return !(byId[s.id] && byId[s.id].hidden); }).map(function (s) {
+      var e = byId[s.id];
+      if (!e || !e.youtubeId) return s;
+      return normalise({
+        id: s.id, youtubeId: e.youtubeId, name: e.name, by: e.by, comments: e.comments, start: e.start, end: e.end,
+        likes: s.baseLikes, spotify: s.spotify, source: s.source
+      });
+    });
+  }
+
   // Loads the catalogue. Always resolves (falls back to the static songs).
   function load() {
     var base = (window.JB_SONGS || []).map(normalise);
     if (!API) return Promise.resolve(applyLocalLikes(base));
     return fetchJSON(API + '/api/state', { cache: 'no-store', headers: API_HEADERS }, 3500).then(function (state) {
+      base = applyEdits(base, state.edits || []);
       var known = {};
       base.forEach(function (s) { known[s.youtubeId] = true; });
       (state.songs || []).forEach(function (s) {
@@ -153,6 +168,7 @@
     toggleLike: toggleLike,
     recommend: recommend,
     normalise: normalise,
+    applyEdits: applyEdits,
     hasApi: function () { return !!API; }
   };
   window.JB_DATA = api;

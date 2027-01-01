@@ -1,6 +1,7 @@
 // Jukboxx API: Supabase Edge Function + Postgres
 //
-//   GET  /api/state      → { songs: [...approved recommendations], likes: { itemId: count } }
+//   GET  /api/state      → { songs: [...approved recommendations], likes: { itemId: count },
+//                          edits: [...dashboard changes to the songs in js/songs.js] }
 //   POST /api/like       { itemId, voter, action: "like" | "unlike" } → { itemId, likes, liked }
 //   POST /api/recommend  { url, nickname, comments: [..], duration, instagramConsent } → { ok, status }
 //
@@ -23,7 +24,7 @@ const DAILY_RECOMMEND_LIMIT = 5;
 // The live site, its own domain, Vercel previews of this project, and local work
 const ORIGINS = [
   /^https:\/\/jukboxx\.vercel\.app$/,
-  /^https:\/\/(www\.)?jukboxx\.co$/,
+  /^https:\/\/(www\.)?jukboxx\.(co|net)$/,
   /^https:\/\/jukboxx-[a-z0-9-]+\.vercel\.app$/,
   /^http:\/\/localhost:8000$/,
 ];
@@ -47,12 +48,17 @@ Deno.serve(async (request) => {
 // ---------- handlers ----------
 
 async function getState() {
-  const [songs, likes] = await Promise.all([
-    db.from('jb_recommendations').select('id, youtube_id, name, nickname, comments, end_s, created_at')
+  const [songs, likes, edits] = await Promise.all([
+    db.from('jb_recommendations').select('id, youtube_id, name, nickname, comments, start_s, end_s, created_at')
       .eq('status', 'live').order('created_at'),
     db.rpc('jb_like_counts'),
+    db.from('jb_song_edits').select('song_id, edit, hidden'),
   ]);
-  return { songs: ok(songs).data.map(rowToSong), likes: ok(likes).data };
+  return {
+    songs: ok(songs).data.map(rowToSong),
+    likes: ok(likes).data,
+    edits: (edits.data || []).map((e) => ({ id: e.song_id, hidden: e.hidden, ...e.edit })),
+  };
 }
 
 async function like(request) {
@@ -140,7 +146,7 @@ function rowToSong(r) {
     name: r.name,
     by: r.nickname,
     comments: r.comments || [],
-    start: 0,
+    start: r.start_s || 0,
     end: r.end_s || 0,
     likes: 0,
     source: 'recommend',

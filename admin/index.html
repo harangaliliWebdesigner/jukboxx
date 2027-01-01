@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Jukboxx admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="admin.css" rel="stylesheet">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">jukboxx <span>admin</span></a>
+    <nav id="nav" hidden aria-label="Sections">
+      <a href="#next">Next videos</a><a href="#waiting">Waiting</a><a href="#channel">Channel</a>
+    </nav>
+    <button id="sign-out" class="btn quiet" hidden>Sign out</button>
+  </header>
+
+  <main id="login" hidden>
+    <form id="login-form">
+      <h1>Sign in</h1>
+      <input type="text" name="username" value="jukboxx" autocomplete="username" hidden>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="error" role="alert"></p>
+      <button class="btn main">Sign in</button>
+    </form>
+  </main>
+
+  <main id="dash" hidden>
+    <p id="summary" class="summary"></p>
+
+    <section id="next" aria-labelledby="next-h">
+      <div class="head">
+        <h1 id="next-h">Next three videos by @jukboxx</h1>
+        <p id="reserves" class="note"></p>
+      </div>
+      <div id="next-list" class="cards"></div>
+      <div id="drafts"></div>
+    </section>
+
+    <section id="waiting" aria-labelledby="waiting-h">
+      <div class="head"><h2 id="waiting-h">Waiting for your approval</h2></div>
+      <div id="waiting-list" class="rows"></div>
+    </section>
+
+    <section id="channel" aria-labelledby="channel-h">
+      <div class="head">
+        <h2 id="channel-h">On the channel</h2>
+        <div class="tools">
+          <input id="search" type="search" placeholder="Search songs or names" aria-label="Search songs or names">
+          <select id="sort" aria-label="Sort">
+            <option value="likes">Most liked</option>
+            <option value="name">A to Z</option>
+            <option value="by">Posted by</option>
+          </select>
+          <button id="check" class="btn">Check videos</button>
+          <button id="add" class="btn main">Add a song</button>
+        </div>
+      </div>
+      <div id="channel-list" class="rows"></div>
+    </section>
+
+    <details id="removed">
+      <summary>Deleted <span id="removed-count"></span></summary>
+      <div id="removed-list" class="rows"></div>
+    </details>
+  </main>
+
+  <dialog id="dialog"></dialog>
+  <div id="toast" role="status" hidden></div>
+
+  <script src="../js/jukboxx-config.js"></script>
+  <script src="../js/songs.js"></script>
+  <script src="../js/jukboxx-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

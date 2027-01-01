@@ -27,6 +27,7 @@ Then open http://localhost:8000. Opening `index.html` directly as a file usually
 | `js/jukboxx-data.js`, `js/jukboxx-channel.js`, `js/jukboxx-chart.js` | Channel, likes, recommendations and chart logic |
 | `js/jukboxx-recommend.js`, `css/jb-recommend.css` | The Recommend panel: layout, voice dictation, and the bubble texture of the blue messages |
 | `js/jukboxx-drip.js` | The pink on the opening screen: the smear runs down and stops, round drops keep falling |
+| `admin/` | The private dashboard: edit and delete songs, approve recommendations, manage the next videos |
 | `supabase/` | The backend: shared likes and recommendations. See `supabase/README.md`. |
 | `worker/` | The earlier Cloudflare version of the backend. Never deployed, not used. |
 | `wall/js/wall-data.js` | The Wall's posts, writers and genres. Edit it to add or remove posts. |
