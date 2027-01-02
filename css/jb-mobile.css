@@ -25,8 +25,12 @@
   /* ---------- song bar: artist – song, then who posted it ---------- */
   .cv-bar { flex: none; height: auto; padding: 12px 16px; }
   .cv-bar-inner { height: auto; }
-  .cv-bar-inner-title.homepage { display: block; height: auto; padding: 0; }
-  .cv-info.main { align-items: stretch; gap: 2px; width: 100%; max-width: none; }
+  .cv-bar-inner-title.homepage { display: flex; flex-flow: row; align-items: center; gap: 12px; height: auto; padding: 0; }
+  .cv-info.main { flex: 1; min-width: 0; align-items: stretch; gap: 2px; width: auto; max-width: none; }
+  /* Surprise me, moved here from the video by js/jukboxx-mobile.js */
+  .cv-bar #surprise_me { position: static; flex: none; box-sizing: border-box; justify-content: center; width: 44px; height: 44px; }
+  .cv-bar #surprise_me:not(:active) { background-color: transparent !important; } /* a touch would leave it pink */
+  .cv-bar #surprise_me-title { display: none !important; }
   .cv-info.main #cv-title, .cv-info.main #cv-artist, .cv-bar .flex-block-34, .cv-bar .cv-controls { display: none; }
   .cv-line {
     display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; direction: ltr;

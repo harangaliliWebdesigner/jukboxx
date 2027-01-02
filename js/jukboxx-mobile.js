@@ -6,6 +6,19 @@
   var shield = document.getElementById('jb-shield');
   if (!rail || !shield) return;
 
+  // on phones "Surprise me" sits to the right of the song name, on wider screens over the video
+  var surprise = document.getElementById('surprise_me');
+  var songBar = document.querySelector('.cv-bar-inner-title.homepage');
+  if (surprise && songBar) {
+    var video = surprise.parentNode;
+    var phone = window.matchMedia('(max-width: 767px)');
+    var place = function () { if (phone.matches) songBar.appendChild(surprise); else video.prepend(surprise); };
+    surprise.setAttribute('role', 'button');
+    surprise.setAttribute('aria-label', 'Surprise me');
+    phone.addEventListener('change', place);
+    place();
+  }
+
   // the same social links as the top bar
   document.querySelectorAll('.nav-main .c-social-links a').forEach(function (link) {
     var copy = document.createElement('a');
