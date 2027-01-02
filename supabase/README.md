@@ -31,3 +31,4 @@ A new recommendation is saved with `status = pending` and is not shown anywhere.
 - **Songs in `js/songs.js`** are never rewritten. Edits and deletions are kept in `jb_song_edits`, and `js/jukboxx-data.js` applies them on the channel and the chart.
 - **Recommendations** are edited in place. Deleting sets `status = hidden`, so it can be undone.
 - **Next videos** (`jb_queue`): the search automation takes the first `queued` song and tops the list up. The first three show in the dashboard, the rest are swapped in by "Find a different one". "Push live now" copies the song to `jb_recommendations` as @jukboxx. It does not publish on Instagram; that still happens in Buffer.
+- **Social posts** (`jb_social_posts`): three chosen comments of a song. The dashboard only saves the request; the hourly run makes a carousel and a story as Buffer drafts.

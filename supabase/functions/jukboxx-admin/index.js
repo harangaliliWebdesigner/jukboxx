@@ -27,6 +27,7 @@ const ORIGINS = [
 const ACTIONS = {
   logout, load, saveSong, removeSong, restoreSong, approve, addSong, check,
   queueSave, queueSwap, queueUndo, queueReplace, queueLive,
+  createPost, cancelPost,
 };
 
 Deno.serve(async (request) => {
@@ -92,7 +93,7 @@ async function logout(_body, session) {
 // ---------- everything the dashboard shows ----------
 
 async function load() {
-  const [songs, edits, queue, likes] = await Promise.all([
+  const [songs, edits, queue, likes, posts] = await Promise.all([
     db.from('jb_recommendations')
       .select('id, youtube_id, name, nickname, comments, start_s, end_s, status, source, instagram_consent, instagram_status, created_at')
       .neq('nickname', '@jukboxx_test').order('created_at', { ascending: false }),
@@ -100,8 +101,9 @@ async function load() {
     db.from('jb_queue').select('id, position, youtube_id, artist, title, comments, end_s, source_name, source_url, status, live_id')
       .neq('status', 'passed').order('position'),
     db.rpc('jb_like_counts'),
+    db.from('jb_social_posts').select('id, song_id, status, note, created_at').neq('status', 'cancelled').order('created_at', { ascending: false }),
   ]);
-  return { songs: ok(songs).data, edits: ok(edits).data, queue: ok(queue).data, likes: ok(likes).data };
+  return { songs: ok(songs).data, edits: ok(edits).data, queue: ok(queue).data, likes: ok(likes).data, posts: ok(posts).data };
 }
 
 // ---------- songs on the channel ----------
@@ -234,6 +236,36 @@ async function queueLive(body) {
     comments: q.comments, end_s: q.end_s, source: 'auto',
   });
   ok(await db.from('jb_queue').update({ live_id: id, updated_at: now() }).eq('id', q.id));
+  return load();
+}
+
+// ---------- social posts ----------
+
+// Saves a request. The hourly run makes the Buffer drafts; nothing is published from here.
+async function createPost(body) {
+  const id = songId(body.id);
+  const f = songFields(body.fields);
+  const picked = messages(body.picked);
+  if (picked.length !== 3) throw fail(400, 'Choose exactly 3 comments');
+  if (body.kind !== 'built-in') {
+    const row = ok(await db.from('jb_recommendations').select('source, instagram_consent').eq('id', id).maybeSingle()).data;
+    if (!row) throw fail(409, 'This changed in the meantime. Reload the page.');
+    if ((row.source === 'form' || row.source === 'dm') && !row.instagram_consent) {
+      throw fail(403, 'This person did not agree to an Instagram post');
+    }
+  }
+  const saved = await db.from('jb_social_posts').insert({
+    song_id: id, youtube_id: f.youtubeId, name: f.name, posted_by: f.by, comments: picked,
+  });
+  if (saved.error && saved.error.code === '23505') throw fail(409, 'A social post for this song is already being made');
+  ok(saved);
+  return load();
+}
+
+async function cancelPost(body) {
+  const res = ok(await db.from('jb_social_posts').update({ status: 'cancelled', updated_at: now() })
+    .eq('id', songId(body.id)).eq('status', 'requested').select('id'));
+  if (!res.data.length) throw fail(409, 'Too late to cancel, the post is already being made. You can delete the draft in Buffer.');
   return load();
 }
 

@@ -12,6 +12,9 @@
   var RUN_TIME = '11:17';
 
   var data = null;
+  var work = {}; // song id → comments being edited or chosen: { items: [{ text, picked }], dirty }
+  var COMMENTS = 5;
+  var PICKS = 3;
   var health = {}; // youtubeId → ok | blocked | unknown
   var $ = function (id) { return document.getElementById(id); };
 
@@ -93,6 +96,7 @@
       s.status = r.status;
       s.instagram = r.instagram_status;
       s.consent = r.instagram_consent;
+      s.noInstagram = (r.source === 'form' || r.source === 'dm') && !r.instagram_consent;
       s.from = r.source;
       s.added = r.created_at;
       list.push(s);
@@ -114,6 +118,117 @@
         meta),
       likes ? el('div', { className: 'likes' }, plural(s.likes, 'like', 'likes')) : null,
       actions.reduce(function (box, a) { box.append(a); return box; }, el('div', { className: 'row-actions' })));
+  }
+
+  // A song with its comments under it
+  function song(s, meta, actions, likes) {
+    return el('div', { className: 'song' }, row(s, meta, actions, likes), commentsEditor(s, true));
+  }
+
+  // ---------- comments: edit in place, choose three, make a social post ----------
+  function workFor(s) {
+    var w = work[s.id];
+    var same = w && w.items.length === s.comments.length && w.items.every(function (c, i) { return c.text === s.comments[i]; });
+    if (!w || (!w.dirty && !same)) {
+      var picked = w ? w.items.filter(function (c) { return c.picked; }).map(function (c) { return c.text; }) : [];
+      w = work[s.id] = { dirty: false, items: s.comments.map(function (t) { return { text: t, picked: picked.indexOf(t) >= 0 }; }) };
+    }
+    return w;
+  }
+  function songPayload(s, comments) {
+    return { id: s.id, kind: s.kind, fields: { name: s.name, url: s.youtubeId, by: s.by, start: s.startTime, end: s.endTime, comments: comments } };
+  }
+  function saveComments(s, w) {
+    w.items = w.items.filter(function (c) { return c.text.trim(); });
+    var comments = w.items.map(function (c) { return c.text = c.text.trim(); });
+    var saved = s.kind === 'queue'
+      ? call('queueSave', { id: s.id, fields: { artist: s.artist, title: s.title, comments: comments } })
+      : call('saveSong', songPayload(s, comments));
+    return saved.then(function (res) { w.dirty = false; data = res; });
+  }
+
+  function commentsEditor(s, canPost) {
+    var w = workFor(s);
+    var post = (data.posts || []).find(function (p) { return p.song_id === s.id; });
+    var open = post && (post.status === 'requested' || post.status === 'drafting');
+    var choose = canPost && !open && !s.noInstagram;
+    var list = el('ul', { className: 'comments' });
+    var foot = el('div', { className: 'comments-foot' });
+
+    function chosen() { return w.items.filter(function (c) { return c.picked && c.text.trim(); }); }
+
+    function busy(button, work, done) {
+      button.disabled = true;
+      work.then(function () { render(); toast(done); }, function (err) { drawFoot(); toast(err.message); });
+    }
+
+    function drawFoot() {
+      var count = chosen().length;
+      list.querySelectorAll('input').forEach(function (box) { box.disabled = count >= PICKS && !box.checked; });
+      foot.replaceChildren();
+      if (choose) {
+        foot.append(count === PICKS
+          ? el('button', { className: 'btn main', onclick: function (e) {
+            var picked = chosen().map(function (c) { return c.text.trim(); });
+            busy(e.target, (w.dirty ? saveComments(s, w) : Promise.resolve()).then(function () {
+              return call('createPost', Object.assign(songPayload(s, w.items.map(function (c) { return c.text; })), { picked: picked }));
+            }).then(function (res) {
+              data = res;
+              w.items.forEach(function (c) { c.picked = false; });
+            }), 'Social post requested');
+          } }, 'Create social post')
+          : el('span', { className: 'note' }, count ? count + ' of ' + PICKS + ' chosen' : 'Choose ' + PICKS + ' comments for a social post'));
+      }
+      if (w.dirty) foot.append(el('button', { className: 'btn', onclick: function (e) { busy(e.target, saveComments(s, w), 'Comments saved'); } }, 'Save comments'));
+      if (w.items.length < COMMENTS) foot.append(el('button', { className: 'btn quiet', onclick: function () {
+        w.items.push({ text: '', picked: false });
+        w.dirty = true;
+        drawList();
+        list.lastChild.querySelector('textarea').focus();
+      } }, 'Add a comment'));
+    }
+
+    function drawList() {
+      list.replaceChildren.apply(list, w.items.map(function (c, i) {
+        var grow = el('div', { className: 'grow' });
+        grow.dataset.text = c.text;
+        var area = el('textarea', { value: c.text, rows: 1, maxLength: 400, dir: 'auto', 'aria-label': 'Comment ' + (i + 1) + ' of ' + s.name });
+        area.addEventListener('input', function () {
+          c.text = area.value.replace(/\n/g, ' ');
+          grow.dataset.text = area.value;
+          w.dirty = true;
+          drawFoot();
+        });
+        grow.append(area);
+        var box = null;
+        if (choose) {
+          var input = el('input', { type: 'checkbox', checked: c.picked, 'aria-label': 'Use comment ' + (i + 1) + ' in a social post' });
+          input.addEventListener('change', function () { c.picked = input.checked; drawFoot(); });
+          box = el('label', { className: 'pick' }, input);
+        }
+        return el('li', {}, box, grow);
+      }));
+      drawFoot();
+    }
+    drawList();
+    return el('div', { className: 'comments-box' }, list, foot,
+      canPost && s.noInstagram ? el('p', { className: 'note' }, 'This person did not agree to Instagram, so there is no social post for this song.') : null,
+      canPost && post ? postStatus(post) : null);
+  }
+
+  function postStatus(post) {
+    var text = {
+      requested: 'Social post requested. The drafts reach Buffer within about an hour, between 8:41 and 22:41.',
+      drafting: 'The social post is being made now.',
+      drafted: 'The social post is ready in Buffer. Publish it from there.',
+      published: 'The social post is published.',
+      failed: 'The social post could not be made. ' + (post.note || 'Try again.')
+    }[post.status];
+    return el('div', { className: 'post-status' }, el('span', { dir: 'auto' }, text),
+      post.status === 'requested' ? el('button', { className: 'btn quiet', onclick: function (e) {
+        change(e.target, 'cancelPost', { id: post.id }, 'The social post was cancelled');
+      } }, 'Cancel') : null,
+      post.status === 'drafted' ? bufferLink() : null);
   }
 
   function clock(sec) { return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
@@ -181,8 +296,7 @@
     fill($('next-list'), next.map(function (q, i) {
       var name = q.artist + ' - ' + q.title;
       var song = onAir[q.youtube_id];
-      var bubbles = el('ul', { className: 'bubbles' });
-      q.comments.forEach(function (c) { bubbles.append(el('li', { dir: 'auto' }, c)); });
+      var editor = commentsEditor({ id: q.id, kind: 'queue', name: name, artist: q.artist, title: q.title, comments: q.comments }, false);
       var source = q.source_url && /^https:\/\//.test(q.source_url)
         ? el('a', { href: q.source_url, target: '_blank', rel: 'noopener' }, q.source_name) : q.source_name;
 
@@ -193,7 +307,7 @@
           el('div', {},
             el('h3', { dir: 'auto' }, q.title),
             el('div', { className: 'by', dir: 'auto' }, q.artist)),
-          q.comments.length ? bubbles : el('p', { className: 'note' }, 'No messages yet. Add them with Edit.'),
+          editor,
           source ? el('p', { className: 'note' }, 'Found in: ', source) : null,
           el('div', { className: 'actions' },
             song ? el('div', { className: 'onair' }, 'On the channel now')
@@ -237,8 +351,8 @@
         el('button', { className: 'btn quiet', onclick: function (e) { remove(e.target, s); } }, 'Delete')
       ];
       if (s.instagram === 'drafted') actions.splice(1, 0, bufferLink());
-      return row(s, el('div', { className: 'meta' },
-        el('bdi', {}, s.by), ', ' + plural(s.comments.length, 'message', 'messages') + '. ' + instagram), actions);
+      return song(s, el('div', { className: 'meta' },
+        el('bdi', {}, s.by), '. ' + instagram), actions);
     }), 'No recommendations are waiting.');
   }
 
@@ -252,10 +366,10 @@
     });
     fill($('channel-list'), list.map(function (s) {
       var meta = el('div', { className: 'meta' }, el('bdi', {}, s.by),
-        ', ' + plural(s.comments.length, 'message', 'messages') +
-        (s.endTime > s.startTime ? ', ' + clock(s.endTime - s.startTime) + ' on air' : ''));
+        (s.endTime > s.startTime ? ', ' + clock(s.endTime - s.startTime) + ' on air' : '') +
+        (s.instagram === 'drafted' ? '. Instagram draft ready in Buffer' : ''));
       if (health[s.youtubeId] === 'blocked') meta.append(' ', el('b', { className: 'bad' }, 'This video does not play. Edit it to change the link.'));
-      return row(s, meta, [
+      return song(s, meta, [
         el('button', { className: 'btn', 'aria-label': 'Edit ' + s.name, onclick: function () { songDialog(s); } }, 'Edit'),
         el('button', { className: 'btn quiet', 'aria-label': 'Delete ' + s.name, onclick: function (e) { remove(e.target, s); } }, 'Delete')
       ], true);
@@ -297,14 +411,14 @@
     var box = el('div', {});
     function add(text) {
       var line = el('div', { className: 'message' },
-        el('textarea', { name: 'comment', value: text, maxLength: 400, dir: 'auto', 'aria-label': 'Message' }),
+        el('textarea', { name: 'comment', value: text, maxLength: 400, dir: 'auto', 'aria-label': 'Comment' }),
         el('button', { className: 'btn quiet', type: 'button', onclick: function () { line.remove(); } }, 'Delete'));
       box.append(line);
     }
     comments.forEach(add);
-    return el('div', {}, el('label', {}, 'Messages'), box,
-      el('p', { className: 'note' }, 'A message that starts with "@jukboxx: " is shown as written by Jukboxx.'),
-      el('button', { className: 'btn', type: 'button', onclick: function () { add(''); box.lastChild.firstChild.focus(); } }, 'Add a message'));
+    return el('div', {}, el('label', {}, 'Comments'), box,
+      el('p', { className: 'note' }, 'A comment that starts with "@jukboxx: " is shown as written by Jukboxx.'),
+      el('button', { className: 'btn', type: 'button', onclick: function () { add(''); box.lastChild.firstChild.focus(); } }, 'Add a comment'));
   }
 
   // A form in the dialog. It stays open with the text in it if saving fails.
@@ -358,7 +472,7 @@
     formDialog('Use my own link', [
       el('p', { className: 'note' }, 'This song takes the place of ', el('bdi', {}, q.artist + ' - ' + q.title), '.'),
       field('YouTube link', 'url', '', { required: true })
-    ], 'Replace', 'queueReplace', function (f) { return { id: q.id, url: f.get('url') }; }, 'Replaced. Add messages with Edit.');
+    ], 'Replace', 'queueReplace', function (f) { return { id: q.id, url: f.get('url') }; }, 'Replaced. You can add comments on its card.');
   }
 
   $('add').addEventListener('click', function () {

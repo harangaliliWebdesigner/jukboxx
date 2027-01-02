@@ -63,8 +63,6 @@ label { display: block; margin: 16px 0 6px; font-size: 14px; font-weight: 500; }
 .when { color: var(--blue); font-size: 14px; font-weight: 500; }
 .card h3 { font-size: 18px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .card .by { color: var(--soft); }
-.bubbles { display: flex; flex-direction: column; gap: 8px; padding: 0; margin: 0; list-style: none; }
-.bubbles li { padding: 9px 13px; color: #000; background: linear-gradient(#74e6fa, #5fd4ea); border-radius: 8px; font-size: 14px; overflow-wrap: anywhere; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
 .actions .main { flex: 1 1 100%; }
 .actions .btn:not(.main):not(.quiet) { flex: 1; }
@@ -88,6 +86,31 @@ label { display: block; margin: 16px 0 6px; font-size: 14px; font-weight: 500; }
 .row .meta .bad { color: var(--warn); }
 .row .likes { flex: none; width: 76px; text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; }
 .row .row-actions { display: flex; flex: none; gap: 6px; }
+
+/* ---------- comments ---------- */
+.song { border-top: 1px solid var(--line); padding-bottom: 20px; }
+.song .row { border-top: 0; }
+.song .comments-box { margin-left: 128px; }
+.comments { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.song .comments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.comments li { display: flex; min-width: 0; color: #000; background: linear-gradient(#74e6fa, #5fd4ea); border-radius: 8px; }
+.comments li:focus-within { box-shadow: 0 0 0 3px #fff; }
+.comments li:has(input:checked) { box-shadow: 0 0 0 3px var(--pink); }
+.pick { color-scheme: light; display: grid; place-items: center; flex: none; width: 44px; margin: 0; cursor: pointer; }
+.pick input { width: 22px; height: 22px; min-height: 0; margin: 0; accent-color: var(--pink); cursor: pointer; }
+.pick input:disabled { opacity: .45; cursor: default; }
+/* the hidden copy of the text gives the field its height */
+.grow { display: grid; flex: 1; min-width: 0; }
+.grow::after, .grow textarea {
+  box-sizing: border-box; grid-area: 1 / 1; min-width: 0; min-height: 44px; margin: 0; padding: 10px 13px;
+  font: 400 16px/1.5 'Noto Sans Hebrew', var(--font); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.pick + .grow::after, .pick + .grow textarea { padding-left: 2px; }
+.grow::after { content: attr(data-text) ' '; visibility: hidden; }
+.grow textarea { height: 100%; color: #000; background: none; border: 0; outline: 0; resize: none; overflow: hidden; }
+.comments-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 42px; margin-top: 10px; }
+.comments-foot:empty { display: none; }
+.post-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; color: var(--blue); }
 #drafts { margin-top: 20px; }
 #removed { margin-top: 44px; }
 #removed summary { padding: 10px 0; cursor: pointer; color: var(--soft); font-weight: 500; }
@@ -114,6 +137,7 @@ dialog .error { margin-top: 12px; }
 #toast button { padding: 6px 4px; color: #a8007f; background: none; border: 0; font: 600 15px var(--font); cursor: pointer; }
 
 @media (max-width: 980px) {
+  .song .comments { grid-template-columns: minmax(0, 1fr); }
   .cards { grid-template-columns: 1fr; }
   .card { flex-direction: row; }
   .card .thumb { width: 38%; aspect-ratio: auto; }
@@ -129,6 +153,7 @@ dialog .error { margin-top: 12px; }
   .tools .btn, .tools select { flex: 1; }
   .row { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: start; gap: 6px 12px; }
   .row .thumb { width: 92px; }
+  .song .comments-box { margin-left: 0; }
   .row > :not(.thumb) { grid-column: 2; }
   .row .likes { width: auto; text-align: left; font-size: 14px; }
   .row .row-actions { flex-wrap: wrap; margin-top: 4px; }
