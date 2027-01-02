@@ -1,0 +1,45 @@
+/* "New on jukboxx": the break between songs (js/jukboxx-new.js) */
+.jb-new {
+  position: absolute; left: 0; right: 0; z-index: 7; overflow: hidden;
+  color: #fff; background: #000; font-family: Poppins, 'Noto Sans Hebrew', sans-serif;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .5s ease, visibility 0s .5s;
+}
+.jb-new.is-on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .5s ease; }
+.jb-new canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jb-new-title {
+  position: absolute; left: 0; right: 0; top: 4%; margin: 0; text-align: center; color: #fff;
+  font-size: clamp(34px, min(6vw, 10vh), 84px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em;
+}
+.jb-new.is-on .jb-new-title { animation: jb-new-up .9s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes jb-new-up { from { opacity: 0; transform: translateY(45vh); } }
+
+.jb-new-song { position: absolute; left: 0; top: 0; visibility: hidden; width: calc(var(--d) * 1.12); text-align: center; will-change: transform; }
+.jb-new-ball {
+  position: relative; width: var(--d); height: var(--d); margin: 0 auto; overflow: hidden;
+  border-radius: 50%; background: #111 center / auto 135%;
+}
+.jb-new-video {
+  position: absolute; left: 50%; top: 50%; height: calc(var(--d) * var(--crop)); aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%); opacity: 0; transition: opacity .4s;
+}
+.jb-new-video.is-on { opacity: 1; }
+.jb-new-video iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
+/* the soap film: a blue edge and a white glint */
+.jb-new-shine {
+  position: absolute; inset: 0; border-radius: 50%; border: max(3px, calc(var(--d) * .014)) solid #74e6fa;
+  background: radial-gradient(circle at 50% 50%, transparent 58%, rgba(116, 230, 250, .5) 72%);
+}
+.jb-new-shine::after {
+  content: ''; position: absolute; inset: 7%; border-radius: 50%;
+  border: max(4px, calc(var(--d) * .022)) solid transparent; border-top-color: #fff;
+  transform: rotate(-42deg); opacity: .85;
+  clip-path: polygon(22% 0, 78% 0, 78% 30%, 22% 30%);
+}
+.jb-new-text { padding-top: 12px; }
+.jb-new-text > * { display: block; }
+.jb-new-artist, .jb-new-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jb-new-artist { font-size: clamp(14px, calc(var(--d) * .062), 22px); line-height: 1.35; }
+.jb-new-name { font-size: clamp(18px, calc(var(--d) * .09), 32px); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+.jb-new-by { margin-top: 2px; color: #74e6fa; font-size: clamp(13px, calc(var(--d) * .052), 18px); line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { .jb-new.is-on .jb-new-title { animation: none; } }

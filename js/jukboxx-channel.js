@@ -13,6 +13,8 @@
   var commentTimer = null;
   var commentIdx = 0;
   var startOffset = 0;
+  var newest = [];     // the last songs that went up, newest first
+  var onBreak = false; // "New on jukboxx" is on screen
 
   var COMMENT_START_DELAY = 4000;
   var COMMENT_INTERVAL = 15000;
@@ -50,6 +52,27 @@
     return DEFAULT_DURATION;
   }
 
+  // ---------- "NEW ON JUKBOXX" BREAK (js/jukboxx-new.js) ----------
+  // After 2 songs, then after 3, then after 2... It has its own place in the schedule, so visitors stay in sync.
+  function breakAfter(i) {
+    return !!window.JB_NEW && newest.length === JB_NEW.COUNT && (i % 5 === 1 || i % 5 === 4);
+  }
+  function panelOpen() {
+    var panel = document.querySelector('.c-recommend');
+    return !!panel && getComputedStyle(panel).display !== 'none';
+  }
+  function startBreak() {
+    if (onBreak) return;
+    onBreak = true;
+    clearInterval(window._jbEndWatcher);
+    stopComments();
+    if (player && player.pauseVideo) { player.mute(); player.pauseVideo(); }
+    JB_NEW.play(newest, {
+      sound: function () { return !isMuted && !hushed && !panelOpen(); },
+      next: function () { onBreak = false; playIndex((currentIndex + 1) % VIDEOS.length); }
+    });
+  }
+
   // ---------- LIKES → RANK → WEIGHTED, SHUFFLED PLAYLIST ----------
   function buildBroadcast(videos) {
     var rand = mulberry32(xmur3(CONFIG.seed || dailySeed())());
@@ -79,7 +102,7 @@
   }
 
   function broadcastPosition() {
-    var totalDuration = VIDEOS.reduce(function (sum, v) { return sum + slotLength(v); }, 0);
+    var totalDuration = VIDEOS.reduce(function (sum, v, i) { return sum + slotLength(v) + (breakAfter(i) ? JB_NEW.LENGTH : 0); }, 0);
     if (!totalDuration) return { index: 0, offset: 0 };
     var epoch = new Date(CONFIG.epoch || '2026-01-01T00:00:00Z').getTime();
     var offset = ((Date.now() - epoch) / 1000) % totalDuration;
@@ -87,6 +110,10 @@
       var len = slotLength(VIDEOS[i]);
       if (offset < len) return { index: i, offset: Math.floor(offset) };
       offset -= len;
+      if (breakAfter(i)) {
+        if (offset < JB_NEW.LENGTH) return { index: (i + 1) % VIDEOS.length, offset: 0 };
+        offset -= JB_NEW.LENGTH;
+      }
     }
     return { index: 0, offset: 0 };
   }
@@ -104,7 +131,7 @@
   }
 
   function tryStartPlayback(attemptsLeft) {
-    if (!player || !attemptsLeft) return;
+    if (!player || !attemptsLeft || onBreak) return;
     try {
       if (isMuted || hushed) player.mute(); else player.unMute();
       player.playVideo();
@@ -133,6 +160,7 @@
           songChanged();
         },
         onStateChange: function (e) {
+          if (onBreak) { if (e.data === YT.PlayerState.PLAYING) player.pauseVideo(); return; }
           if (e.data === YT.PlayerState.PLAYING) watchForEnd();
           if (e.data === YT.PlayerState.ENDED) { clearInterval(window._jbEndWatcher); advance(); }
         },
@@ -151,6 +179,8 @@
       if (!player || typeof player.getCurrentTime !== 'function') return;
       var v = VIDEOS[currentIndex];
       var endAt = v.endTime || player.getDuration();
+      // load the break's videos a little ahead
+      if (endAt > 0 && player.getCurrentTime() >= endAt - 15 && breakAfter(currentIndex) && !panelOpen()) JB_NEW.prepare(newest);
       if (endAt > 0 && player.getCurrentTime() >= endAt - 1) {
         clearInterval(window._jbEndWatcher);
         advance();
@@ -159,6 +189,7 @@
   }
 
   function playIndex(i) {
+    if (onBreak) { onBreak = false; JB_NEW.stop(); }
     currentIndex = i;
     var v = VIDEOS[currentIndex];
     if (player && player.loadVideoById) {
@@ -168,7 +199,11 @@
     songChanged();
   }
 
-  function advance() { playIndex((currentIndex + 1) % VIDEOS.length); }
+  function advance() {
+    if (onBreak) return;
+    if (breakAfter(currentIndex) && !panelOpen()) startBreak();
+    else playIndex((currentIndex + 1) % VIDEOS.length);
+  }
 
   function songChanged() {
     updateInfo();
@@ -361,6 +396,8 @@
       isMuted = false;
       if (player && player.unMute) { player.unMute(); tryStartPlayback(3); }
       updateMuteBtn();
+      // index.html#new shows the break right after the tap, to look at it without waiting
+      if (location.hash === '#new' && newest.length) setTimeout(startBreak, 3000);
     });
     if (muteBtn) muteBtn.addEventListener('click', function () {
       isMuted = !isMuted;
@@ -564,6 +601,7 @@
   // ---------- START ----------
   function start(songs) {
     if (!songs.length) { console.warn('Jukboxx Channel: no songs found'); return; }
+    if (window.JB_NEW) newest = songs.slice(-JB_NEW.COUNT).reverse(); // songs come oldest first
     VIDEOS = buildBroadcast(songs);
     var pos = broadcastPosition();
     currentIndex = pos.index;
