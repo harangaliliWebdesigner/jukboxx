@@ -108,8 +108,9 @@
   // ---------- where each bubble is ----------
   function measure() {
     var wrap = box.parentNode.getBoundingClientRect();
-    var stage = document.getElementById('cv-player').parentNode.getBoundingClientRect();
-    var bar = document.getElementById('cv-bar').getBoundingClientRect();
+    var songBar = document.getElementById('cv-bar');
+    var stage = songBar.previousElementSibling.getBoundingClientRect(); // the video
+    var bar = songBar.getBoundingClientRect();
     box.style.top = (stage.top - wrap.top) + 'px';
     box.style.bottom = (wrap.bottom - bar.bottom) + 'px';
     var w = box.clientWidth, h = box.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
