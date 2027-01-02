@@ -224,6 +224,25 @@
     setText('cv-title', v.title);
     setText('cv-artist', v.artist);
     setText('cv-by', 'posted by ' + v.by);
+    // phones show one line: artist – song
+    var line = document.getElementById('cv-line');
+    if (line) {
+      var title = document.createElement('bdi'); // keeps Hebrew names in place
+      title.textContent = v.title;
+      if (v.artist) {
+        var artist = document.createElement('bdi');
+        artist.textContent = v.artist;
+        line.replaceChildren(artist, ' – ', title);
+      } else line.replaceChildren(title);
+      fitLine();
+    }
+  }
+  // a long name gets smaller letters before it is cut with "…"
+  function fitLine() {
+    var line = document.getElementById('cv-line');
+    if (!line || !line.clientWidth) return;
+    line.style.fontSize = '';
+    for (var size = 18; size > 13 && line.scrollWidth > line.clientWidth; size--) line.style.fontSize = (size - 1) + 'px';
   }
 
   // ---------- "COMING UP NEXT" TICKER ----------
@@ -277,6 +296,8 @@
     document.querySelectorAll('[update-like-local], #cv-likes').forEach(function (el) {
       el.textContent = v.likes;
     });
+    var railLike = document.querySelector('.jb-rail-like');
+    if (railLike) railLike.setAttribute('aria-pressed', liked ? 'true' : 'false');
     var form = document.getElementById('like-form');
     var done = document.getElementById('success');
     if (form) { form.style.display = liked ? 'none' : ''; form.setAttribute('aria-hidden', liked ? 'true' : 'false'); }
@@ -615,8 +636,8 @@
 
     updateInfo();
     updateMarquee();
-    window.addEventListener('resize', updateMarquee);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateMarquee);
+    window.addEventListener('resize', function () { updateMarquee(); fitLine(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { updateMarquee(); fitLine(); });
     updateLikeUI();
     loadYouTubeApi(createPlayer);
   }
