@@ -22,13 +22,6 @@
 @media (max-width: 767px) {
   .jb-marquee { font-size: 12px; line-height: 24px; height: 24px; }
 }
-@media (max-width: 479px) {
-  /* 100vh hides the bottom of the page behind the phone browser's toolbar */
-  .c-page-wrapper { height: 100dvh; }
-  /* let the song bar grow with its content so the ticker never covers + Recommend */
-  .cv-bar { flex: none; height: auto; min-height: 12rem; padding-top: 1rem; }
-  .cv-bar-inner { height: auto; }
-}
 @media (prefers-reduced-motion: reduce) {
   .jb-marquee-track { animation: none; }
 }
