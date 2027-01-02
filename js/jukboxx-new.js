@@ -1,10 +1,10 @@
 // "New on jukboxx": a short break between songs on the channel.
-// Soap bubbles rise over black, and the newest songs float up in three big ones,
+// Soap bubbles rise over black, and the newest songs float up in big ones, one at a time,
 // each with a few seconds from the middle of its YouTube video.
 // js/jukboxx-channel.js decides when it runs. Look: css/jb-new.css
 (function () {
   var INTRO = 1.3;   // seconds of heading and small bubbles before the first song
-  var EACH = 4;      // seconds each song is heard
+  var EACH = 6;      // seconds for each song: its bubble floats up, stays, pops, and then the next one comes
   var COUNT = 3;
   var OUTRO = 1.2;   // the last bubble has popped and the next song is loading underneath
   var LENGTH = INTRO + EACH * COUNT + OUTRO;
@@ -114,8 +114,8 @@
     box.style.top = (stage.top - wrap.top) + 'px';
     box.style.bottom = (wrap.bottom - bar.bottom) + 'px';
     var w = box.clientWidth, h = box.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
-    var wide = w >= 640 && w > h * 1.1; // room for all three side by side
-    var d = Math.round(wide ? Math.min(w * 0.27, h * 0.5) : Math.min(w * 0.62, h * 0.46));
+    var wide = w >= 640 && w > h * 1.1;
+    var d = Math.round(wide ? Math.min(w * 0.36, h * 0.56) : Math.min(w * 0.62, h * 0.46));
     size = { w: w, h: h, d: d, wide: wide };
     canvas.width = w * dpr; canvas.height = h * dpr;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -124,14 +124,12 @@
     clips.forEach(function (c) { c.height = c.node.offsetHeight; });
   }
 
-  var LANES_WIDE = [[0.19, 0.5], [0.81, 0.15], [0.5, 0.85]];
+  var LANES_WIDE = [[0.24, 0.5], [0.76, 0.3], [0.5, 0.6]];
   var LANES_TALL = [[0.36, 0.4], [0.64, 0.75], [0.44, 0.5]];
 
   function placeClip(c, i, t) {
     var from = INTRO + i * EACH;
-    // side by side they wait for each other; on a phone each one leaves as the next arrives
-    var until = size.wide ? LENGTH - OUTRO + i * 0.18 : from + EACH + 0.5;
-    if (!size.wide && i === clips.length - 1) until = LENGTH - OUTRO + 0.2;
+    var until = from + EACH - POP - 0.1;
     var age = t - from, left = until - t;
     if (age <= 0 || left <= -POP) { c.node.style.visibility = 'hidden'; return; }
 
@@ -143,14 +141,12 @@
     var rise = calm ? 1 : easeOut(age / RISE);
     var x = size.w * lane[0] + (calm ? 0 : Math.sin(t * 1.1 + i * 2) * Math.min(10, size.w * 0.012));
     var y = size.h + 20 + (rest - size.h - 20) * rise;
-    var heard = age > 0.4 && age < EACH + 0.4;
-    c.big = (c.big === undefined ? 1 : c.big) + ((heard || !size.wide ? 1 : 0.9) - (c.big === undefined ? 1 : c.big)) * 0.08;
     var gone = clamp(-left / POP);
     c.node.style.visibility = 'visible';
     c.node.style.opacity = (calm ? clamp(age / 0.5) : 1) * (1 - gone);
     c.node.style.transform = 'translate(' + (x - c.node.offsetWidth / 2).toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-    c.ball.style.transform = 'scale(' + (c.big * (1 + gone * 0.16)).toFixed(3) + ')';
-    if (left <= 0 && !calm) splash(x, y + size.d / 2, size.d / 2 * c.big, gone);
+    c.ball.style.transform = 'scale(' + (1 + gone * 0.16).toFixed(3) + ')';
+    if (left <= 0 && !calm) splash(x, y + size.d / 2, size.d / 2, gone);
   }
 
   // ---------- the small bubbles, as in the Instagram story ----------
@@ -198,7 +194,7 @@
       if (age >= 0 && !c.live) { c.live = true; call(c, 'playVideo'); }
       // a video that finished loading late still joins in
       if (c.live && c.ready && !c.joined) { c.joined = true; call(c, 'playVideo'); }
-      var v = sound ? Math.min(clamp((age - 0.3) / 0.6), clamp((EACH + 0.6 - age) / 0.6)) : 0;
+      var v = sound ? Math.min(clamp((age - 0.3) / 0.6), clamp((EACH - POP - age) / 0.6)) : 0;
       setVolume(c, Math.round(v * 100));
     });
     if (t >= LENGTH - 0.9 && !run.passed) { run.passed = true; run.next(); }
